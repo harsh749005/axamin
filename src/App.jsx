@@ -1,26 +1,30 @@
-import { useState } from "react";
 import "./App.css";
 import "./main.css";
-import { Footer, Header } from "./Components/compIndex";
-import {
-  Action,
-  Department,
-  Hero,
-  HomeAbout,
-  Services,
-} from "./Pages/pageIndex";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import SignIn from "../src/auth/SignIn.jsx";
+import SignUp from "../src/auth/SignUp.jsx";
+import ChatInterface from "./Pages/Chat/ChatInterface.jsx";
+import PrivateRoute from "./wrapper/PrivateRoute";
+import Home from "./Pages/Home/Home"; // ← make sure you import Home
 
 function App() {
   return (
-    <>
-      <Header />
-      <Hero />
-      <HomeAbout />
-      <Department />
-      <Services />
-      <Action />
-      <Footer />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/signup" element={<SignUp />} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/chats" element={<ChatInterface />} />
+        {/* Private route for Home */}
+        <Route
+          path="/"
+          element={
+            <PrivateRoute>
+              <Home />
+            </PrivateRoute>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

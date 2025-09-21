@@ -7,20 +7,22 @@
 */
 
 @charset "UTF-8";
-
+@import "tailwindcss";
 /*--------------------------------------------------------------
 # Font & Color Variables
 # Help: https://bootstrapmade.com/color-system/
 --------------------------------------------------------------*/
 /* Fonts */
 :root {
-  --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --heading-font: "Montserrat",  sans-serif;
-  --nav-font: "Lato",  sans-serif;
+  --default-font: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Montserrat", sans-serif;
+  --nav-font: "Lato", sans-serif;
 }
 
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
-:root { 
+:root {
   --background-color: #ffffff; /* Background color for the entire website, including individual sections */
   --default-color: #3c4049; /* Default color used for the majority of the text content across the entire website */
   --heading-color: #112344; /* Color for headings, subheadings and title throughout the website */
@@ -31,7 +33,7 @@
 
 /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
 :root {
-  --nav-color: #3c4049;  /* The default color of the main navmenu links */
+  --nav-color: #3c4049; /* The default color of the main navmenu links */
   --nav-hover-color: #175cdd; /* Applied to main navmenu links when they are hovered over or active */
   --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
   --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
@@ -173,7 +175,6 @@ h6 {
 }
 
 @media (max-width: 575px) {
-
   .header .topbar .contact-info i a,
   .header .topbar .contact-info i span {
     font-size: 13px;
@@ -255,12 +256,12 @@ h6 {
     position: relative;
   }
 
-  .navmenu>ul>li {
+  .navmenu > ul > li {
     white-space: nowrap;
     padding: 15px 14px;
   }
 
-  .navmenu>ul>li:last-child {
+  .navmenu > ul > li:last-child {
     padding-right: 0;
   }
 
@@ -287,7 +288,7 @@ h6 {
     transition: 0.3s;
   }
 
-  .navmenu>ul>li>a:before {
+  .navmenu > ul > li > a:before {
     content: "";
     position: absolute;
     width: 100%;
@@ -301,13 +302,13 @@ h6 {
   }
 
   .navmenu a:hover:before,
-  .navmenu li:hover>a:before,
+  .navmenu li:hover > a:before,
   .navmenu .active:before {
     visibility: visible;
     width: 100%;
   }
 
-  .navmenu li:hover>a,
+  .navmenu li:hover > a,
   .navmenu .active,
   .navmenu .active:focus {
     color: var(--nav-hover-color);
@@ -346,11 +347,11 @@ h6 {
 
   .navmenu .dropdown ul a:hover,
   .navmenu .dropdown ul .active:hover,
-  .navmenu .dropdown ul li:hover>a {
+  .navmenu .dropdown ul li:hover > a {
     color: var(--nav-dropdown-hover-color);
   }
 
-  .navmenu .dropdown:hover>ul {
+  .navmenu .dropdown:hover > ul {
     opacity: 1;
     top: 100%;
     visibility: visible;
@@ -362,7 +363,7 @@ h6 {
     visibility: hidden;
   }
 
-  .navmenu .dropdown .dropdown:hover>ul {
+  .navmenu .dropdown .dropdown:hover > ul {
     opacity: 1;
     top: 0;
     left: -100%;
@@ -464,7 +465,7 @@ h6 {
     background-color: rgba(33, 37, 41, 0.1);
   }
 
-  .navmenu .dropdown>.dropdown-active {
+  .navmenu .dropdown > .dropdown-active {
     display: block;
     background-color: rgba(33, 37, 41, 0.03);
   }
@@ -491,7 +492,7 @@ h6 {
     transition: 0.3s;
   }
 
-  .mobile-nav-active .navmenu>ul {
+  .mobile-nav-active .navmenu > ul {
     display: block;
   }
 }
@@ -504,7 +505,8 @@ h6 {
   color: var(--default-color);
   font-size: 15px;
   padding: 100px 0 0;
-  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
+  border-top: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 92%);
 }
 
 .footer-16 .footer-main {
@@ -598,8 +600,10 @@ h6 {
 
 .footer-16 .footer-social {
   padding: 50px 0;
-  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 94%);
-  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 94%);
+  border-top: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 94%);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 94%);
 }
 
 .footer-16 .footer-social .newsletter-section h5 {
@@ -721,7 +725,8 @@ h6 {
   color: color-mix(in srgb, var(--default-color), transparent 60%);
   margin-left: 8px;
   padding-left: 24px;
-  border-left: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  border-left: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
 @media (max-width: 576px) {
@@ -917,11 +922,11 @@ h6 {
   font-weight: 400;
 }
 
-.page-title nav ol li+li {
+.page-title nav ol li + li {
   padding-left: 10px;
 }
 
-.page-title nav ol li+li::before {
+.page-title nav ol li + li::before {
   content: "/";
   display: inline-block;
   padding-right: 10px;
@@ -941,7 +946,6 @@ section,
 }
 
 @media (max-width: 1199px) {
-
   section,
   .section {
     scroll-margin-top: 66px;
@@ -999,12 +1003,16 @@ section,
 # Hero Section
 --------------------------------------------------------------*/
 .hero {
-  margin-top:50px ;
+  margin-top: 50px;
   position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, var(--surface-color) 0%, color-mix(in srgb, var(--accent-color), transparent 95%) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--surface-color) 0%,
+    color-mix(in srgb, var(--accent-color), transparent 95%) 100%
+  );
   overflow: hidden;
 }
 
@@ -1237,7 +1245,8 @@ section,
   height: 100%;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 20px 60px color-mix(in srgb, var(--default-color), transparent 85%);
+  box-shadow: 0 20px 60px
+    color-mix(in srgb, var(--default-color), transparent 85%);
 }
 
 .hero .hero-visual .main-image img {
@@ -1251,7 +1260,8 @@ section,
   background: var(--surface-color);
   padding: 1.5rem;
   border-radius: 16px;
-  box-shadow: 0 15px 40px color-mix(in srgb, var(--default-color), transparent 85%);
+  box-shadow: 0 15px 40px
+    color-mix(in srgb, var(--default-color), transparent 85%);
   backdrop-filter: blur(10px);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
 }
@@ -1277,7 +1287,12 @@ section,
   font-size: 1.25rem;
 }
 
-.hero .hero-visual .main-image .floating-card.appointment-card .card-content h6 {
+.hero
+  .hero-visual
+  .main-image
+  .floating-card.appointment-card
+  .card-content
+  h6 {
   margin: 0 0 0.25rem 0;
   color: var(--heading-color);
   font-weight: 600;
@@ -1291,7 +1306,12 @@ section,
   font-size: 1rem;
 }
 
-.hero .hero-visual .main-image .floating-card.appointment-card .card-content small {
+.hero
+  .hero-visual
+  .main-image
+  .floating-card.appointment-card
+  .card-content
+  small {
   color: color-mix(in srgb, var(--default-color), transparent 40%);
   font-size: 0.75rem;
 }
@@ -1389,7 +1409,6 @@ section,
 }
 
 @keyframes float1 {
-
   0%,
   100% {
     transform: translateY(0px) rotate(0deg);
@@ -1401,7 +1420,6 @@ section,
 }
 
 @keyframes float2 {
-
   0%,
   100% {
     transform: translateY(0px) rotate(0deg);
@@ -1413,7 +1431,6 @@ section,
 }
 
 @keyframes float3 {
-
   0%,
   100% {
     transform: translateY(-50%) rotate(0deg);
@@ -1550,7 +1567,8 @@ section,
 .home-about .about-visual .main-image {
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 20px 60px color-mix(in srgb, var(--default-color), transparent 85%);
+  box-shadow: 0 20px 60px
+    color-mix(in srgb, var(--default-color), transparent 85%);
 }
 
 .home-about .about-visual .main-image img {
@@ -1570,7 +1588,8 @@ section,
   background-color: var(--surface-color);
   padding: 1.5rem;
   border-radius: 8px;
-  box-shadow: 0 15px 40px color-mix(in srgb, var(--default-color), transparent 90%);
+  box-shadow: 0 15px 40px
+    color-mix(in srgb, var(--default-color), transparent 90%);
   border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
 }
 
@@ -1628,7 +1647,8 @@ section,
   padding: 1.25rem;
   border-radius: 8px;
   text-align: center;
-  box-shadow: 0 15px 40px color-mix(in srgb, var(--accent-color), transparent 70%);
+  box-shadow: 0 15px 40px
+    color-mix(in srgb, var(--accent-color), transparent 70%);
 }
 
 @media (max-width: 768px) {
@@ -1677,7 +1697,8 @@ section,
   background: var(--surface-color);
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 8px 40px color-mix(in srgb, var(--default-color), transparent 92%);
+  box-shadow: 0 8px 40px
+    color-mix(in srgb, var(--default-color), transparent 92%);
   transition: all 0.4s ease;
   height: 100%;
   display: flex;
@@ -1686,7 +1707,8 @@ section,
 
 .featured-departments .specialty-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 60px color-mix(in srgb, var(--default-color), transparent 85%);
+  box-shadow: 0 20px 60px
+    color-mix(in srgb, var(--default-color), transparent 85%);
 }
 
 .featured-departments .specialty-content {
@@ -1826,7 +1848,11 @@ section,
 .featured-departments .highlight-icon {
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #667eea 30%));
+  background: linear-gradient(
+    135deg,
+    var(--accent-color),
+    color-mix(in srgb, var(--accent-color), #667eea 30%)
+  );
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1888,7 +1914,11 @@ section,
 }
 
 .featured-departments .emergency-banner {
-  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #667eea 30%));
+  background: linear-gradient(
+    135deg,
+    var(--accent-color),
+    color-mix(in srgb, var(--accent-color), #667eea 30%)
+  );
   border-radius: 20px;
   padding: 40px;
   margin-top: 60px;
@@ -2026,7 +2056,11 @@ section,
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color), transparent 20%) 0%, transparent 70%);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent-color), transparent 20%) 0%,
+    transparent 70%
+  );
   display: flex;
   align-items: flex-start;
   justify-content: flex-start;
@@ -2040,7 +2074,8 @@ section,
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 8px 25px color-mix(in srgb, var(--default-color), transparent 90%);
+  box-shadow: 0 8px 25px
+    color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
 .featured-services .service-badge i {
@@ -2114,7 +2149,8 @@ section,
 
 .featured-services .service-item {
   padding: 32px 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 92%);
   display: flex;
   gap: 20px;
   transition: all 0.3s ease;
@@ -2322,12 +2358,14 @@ section,
   background: var(--surface-color);
   border-radius: 60px;
   padding: 8px;
-  box-shadow: 0 20px 60px color-mix(in srgb, var(--default-color), transparent 94%);
+  box-shadow: 0 20px 60px
+    color-mix(in srgb, var(--default-color), transparent 94%);
   transition: all 0.4s ease;
 }
 
 .find-a-doctor .search-section .search-form .search-input-group:focus-within {
-  box-shadow: 0 25px 80px color-mix(in srgb, var(--accent-color), transparent 90%);
+  box-shadow: 0 25px 80px
+    color-mix(in srgb, var(--accent-color), transparent 90%);
 }
 
 .find-a-doctor .search-section .search-form .input-wrapper,
@@ -2387,7 +2425,8 @@ section,
 .find-a-doctor .search-section .search-form .search-btn:hover {
   background: color-mix(in srgb, var(--accent-color), black 10%);
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px color-mix(in srgb, var(--accent-color), transparent 70%);
+  box-shadow: 0 10px 25px
+    color-mix(in srgb, var(--accent-color), transparent 70%);
 }
 
 .find-a-doctor .search-section .search-form .search-btn i {
@@ -2411,7 +2450,8 @@ section,
 
 .find-a-doctor .doctor-profile:hover {
   transform: translateY(-8px);
-  box-shadow: 0 25px 60px color-mix(in srgb, var(--default-color), transparent 88%);
+  box-shadow: 0 25px 60px
+    color-mix(in srgb, var(--default-color), transparent 88%);
   border-color: color-mix(in srgb, var(--accent-color), transparent 80%);
 }
 
@@ -2434,7 +2474,11 @@ section,
   object-fit: cover;
 }
 
-.find-a-doctor .doctor-profile .profile-header .doctor-avatar .status-indicator {
+.find-a-doctor
+  .doctor-profile
+  .profile-header
+  .doctor-avatar
+  .status-indicator {
   position: absolute;
   bottom: -2px;
   right: -2px;
@@ -2444,15 +2488,27 @@ section,
   border: 3px solid var(--surface-color);
 }
 
-.find-a-doctor .doctor-profile .profile-header .doctor-avatar .status-indicator.available {
+.find-a-doctor
+  .doctor-profile
+  .profile-header
+  .doctor-avatar
+  .status-indicator.available {
   background: #10b981;
 }
 
-.find-a-doctor .doctor-profile .profile-header .doctor-avatar .status-indicator.busy {
+.find-a-doctor
+  .doctor-profile
+  .profile-header
+  .doctor-avatar
+  .status-indicator.busy {
   background: #f59e0b;
 }
 
-.find-a-doctor .doctor-profile .profile-header .doctor-avatar .status-indicator.offline {
+.find-a-doctor
+  .doctor-profile
+  .profile-header
+  .doctor-avatar
+  .status-indicator.offline {
   background: color-mix(in srgb, var(--default-color), transparent 40%);
 }
 
@@ -2479,7 +2535,11 @@ section,
   margin-bottom: 0.75rem;
 }
 
-.find-a-doctor .doctor-profile .profile-header .doctor-details .experience-info {
+.find-a-doctor
+  .doctor-profile
+  .profile-header
+  .doctor-details
+  .experience-info {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -2487,7 +2547,12 @@ section,
   font-size: 0.9rem;
 }
 
-.find-a-doctor .doctor-profile .profile-header .doctor-details .experience-info i {
+.find-a-doctor
+  .doctor-profile
+  .profile-header
+  .doctor-details
+  .experience-info
+  i {
   color: color-mix(in srgb, var(--accent-color), transparent 20%);
   font-size: 1rem;
 }
@@ -2588,7 +2653,8 @@ section,
   color: var(--contrast-color);
   transform: translateY(-2px);
   text-decoration: none;
-  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent-color), transparent 70%);
+  box-shadow: 0 8px 25px
+    color-mix(in srgb, var(--accent-color), transparent 70%);
 }
 
 .find-a-doctor .btn-view-all i {
@@ -2803,14 +2869,16 @@ section,
 .call-to-action .features-section .feature-block {
   padding: 60px 40px;
   text-align: left;
-  border-right: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  border-right: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 90%);
   height: 100%;
 }
 
 @media (max-width: 992px) {
   .call-to-action .features-section .feature-block {
     border-right: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--default-color), transparent 90%);
     text-align: center;
   }
 }
@@ -3008,7 +3076,8 @@ section,
 
 .about .image-wrapper .main-image {
   border-radius: 12px;
-  box-shadow: 0 20px 60px color-mix(in srgb, var(--default-color), transparent 85%);
+  box-shadow: 0 20px 60px
+    color-mix(in srgb, var(--default-color), transparent 85%);
 }
 
 .about .image-wrapper .floating-image {
@@ -3020,7 +3089,8 @@ section,
   border-radius: 50%;
   overflow: hidden;
   border: 8px solid var(--surface-color);
-  box-shadow: 0 15px 40px color-mix(in srgb, var(--default-color), transparent 80%);
+  box-shadow: 0 15px 40px
+    color-mix(in srgb, var(--default-color), transparent 80%);
 }
 
 @media (max-width: 768px) {
@@ -3146,7 +3216,8 @@ section,
 
 .about .certifications-section .certification-item:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--default-color), transparent 85%);
+  box-shadow: 0 10px 30px
+    color-mix(in srgb, var(--default-color), transparent 85%);
 }
 
 .about .certifications-section .certification-item img {
@@ -3302,7 +3373,8 @@ section,
 .departments-tabs .department-content {
   background-color: var(--surface-color);
   border-radius: 12px;
-  box-shadow: 0 10px 30px color-mix(in srgb, var(--default-color), transparent 90%);
+  box-shadow: 0 10px 30px
+    color-mix(in srgb, var(--default-color), transparent 90%);
   padding: 3rem;
   margin-top: 1.5rem;
 }
@@ -3460,7 +3532,11 @@ section,
 .departments .department-card:hover .department-icon {
   transform: scale(1.1);
   color: var(--contrast-color);
-  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), var(--heading-color) 20%));
+  background: linear-gradient(
+    135deg,
+    var(--accent-color),
+    color-mix(in srgb, var(--accent-color), var(--heading-color) 20%)
+  );
 }
 
 .departments .department-card:hover .learn-more {
@@ -3629,7 +3705,11 @@ section,
   align-items: flex-start;
 }
 
-.department-details .department-hero .key-highlights .highlight-item .highlight-number {
+.department-details
+  .department-hero
+  .key-highlights
+  .highlight-item
+  .highlight-number {
   font-size: 2.25rem;
   font-weight: 300;
   color: var(--accent-color);
@@ -3637,7 +3717,11 @@ section,
   margin-bottom: 0.25rem;
 }
 
-.department-details .department-hero .key-highlights .highlight-item .highlight-text {
+.department-details
+  .department-hero
+  .key-highlights
+  .highlight-item
+  .highlight-text {
   font-size: 0.875rem;
   color: color-mix(in srgb, var(--default-color), transparent 40%);
   text-transform: uppercase;
@@ -3732,7 +3816,11 @@ section,
   max-width: 280px;
 }
 
-.department-details .department-visual .image-container .floating-card .card-icon {
+.department-details
+  .department-visual
+  .image-container
+  .floating-card
+  .card-icon {
   width: 50px;
   height: 50px;
   background-color: var(--accent-color);
@@ -3743,19 +3831,34 @@ section,
   margin-bottom: 1rem;
 }
 
-.department-details .department-visual .image-container .floating-card .card-icon i {
+.department-details
+  .department-visual
+  .image-container
+  .floating-card
+  .card-icon
+  i {
   font-size: 1.5rem;
   color: var(--contrast-color);
 }
 
-.department-details .department-visual .image-container .floating-card .card-content h4 {
+.department-details
+  .department-visual
+  .image-container
+  .floating-card
+  .card-content
+  h4 {
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--heading-color);
   margin-bottom: 0.5rem;
 }
 
-.department-details .department-visual .image-container .floating-card .card-content p {
+.department-details
+  .department-visual
+  .image-container
+  .floating-card
+  .card-content
+  p {
   font-size: 0.875rem;
   color: color-mix(in srgb, var(--default-color), transparent 30%);
   margin-bottom: 0;
@@ -3807,7 +3910,8 @@ section,
 .department-details .services-overview .services-grid .service-item {
   text-align: left;
   padding: 2rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 90%);
   transition: all 0.3s ease;
 }
 
@@ -3815,15 +3919,28 @@ section,
   padding-left: 1rem;
 }
 
-.department-details .services-overview .services-grid .service-item:hover .service-icon {
+.department-details
+  .services-overview
+  .services-grid
+  .service-item:hover
+  .service-icon {
   background-color: var(--accent-color);
 }
 
-.department-details .services-overview .services-grid .service-item:hover .service-icon i {
+.department-details
+  .services-overview
+  .services-grid
+  .service-item:hover
+  .service-icon
+  i {
   color: var(--contrast-color);
 }
 
-.department-details .services-overview .services-grid .service-item .service-icon {
+.department-details
+  .services-overview
+  .services-grid
+  .service-item
+  .service-icon {
   width: 60px;
   height: 60px;
   background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
@@ -3835,7 +3952,12 @@ section,
   transition: all 0.3s ease;
 }
 
-.department-details .services-overview .services-grid .service-item .service-icon i {
+.department-details
+  .services-overview
+  .services-grid
+  .service-item
+  .service-icon
+  i {
   font-size: 1.5rem;
   color: var(--accent-color);
   transition: color 0.3s ease;
@@ -3887,32 +4009,55 @@ section,
   margin-bottom: 3rem;
 }
 
-.department-details .expert-care-section .expert-content .expertise-list .expertise-item {
+.department-details
+  .expert-care-section
+  .expert-content
+  .expertise-list
+  .expertise-item {
   display: flex;
   align-items: center;
   gap: 1rem;
   margin-bottom: 1rem;
 }
 
-.department-details .expert-care-section .expert-content .expertise-list .expertise-item i {
+.department-details
+  .expert-care-section
+  .expert-content
+  .expertise-list
+  .expertise-item
+  i {
   color: var(--accent-color);
   font-size: 1.125rem;
   flex-shrink: 0;
 }
 
-.department-details .expert-care-section .expert-content .expertise-list .expertise-item span {
+.department-details
+  .expert-care-section
+  .expert-content
+  .expertise-list
+  .expertise-item
+  span {
   color: color-mix(in srgb, var(--default-color), transparent 15%);
   line-height: 1.6;
 }
 
-.department-details .expert-care-section .expert-content .contact-info .contact-item {
+.department-details
+  .expert-care-section
+  .expert-content
+  .contact-info
+  .contact-item {
   display: flex;
   align-items: center;
   gap: 1rem;
   margin-bottom: 1.5rem;
 }
 
-.department-details .expert-care-section .expert-content .contact-info .contact-item i {
+.department-details
+  .expert-care-section
+  .expert-content
+  .contact-info
+  .contact-item
+  i {
   width: 40px;
   height: 40px;
   background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
@@ -3924,18 +4069,35 @@ section,
   flex-shrink: 0;
 }
 
-.department-details .expert-care-section .expert-content .contact-info .contact-item div {
+.department-details
+  .expert-care-section
+  .expert-content
+  .contact-info
+  .contact-item
+  div {
   display: flex;
   flex-direction: column;
 }
 
-.department-details .expert-care-section .expert-content .contact-info .contact-item div .contact-label {
+.department-details
+  .expert-care-section
+  .expert-content
+  .contact-info
+  .contact-item
+  div
+  .contact-label {
   font-size: 0.875rem;
   color: color-mix(in srgb, var(--default-color), transparent 40%);
   margin-bottom: 0.25rem;
 }
 
-.department-details .expert-care-section .expert-content .contact-info .contact-item div .contact-value {
+.department-details
+  .expert-care-section
+  .expert-content
+  .contact-info
+  .contact-item
+  div
+  .contact-value {
   font-weight: 500;
   color: var(--default-color);
 }
@@ -3995,7 +4157,11 @@ section,
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(45deg, var(--accent-color), color-mix(in srgb, var(--accent-color), transparent 20%));
+  background: linear-gradient(
+    45deg,
+    var(--accent-color),
+    color-mix(in srgb, var(--accent-color), transparent 20%)
+  );
   opacity: 0;
   display: flex;
   align-items: center;
@@ -4136,7 +4302,11 @@ section,
 --------------------------------------------------------------*/
 .service-details-2 .service-header .service-category span {
   display: inline-block;
-  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), transparent 20%));
+  background: linear-gradient(
+    135deg,
+    var(--accent-color),
+    color-mix(in srgb, var(--accent-color), transparent 20%)
+  );
   color: var(--contrast-color);
   padding: 8px 20px;
   border-radius: 50px;
@@ -4177,13 +4347,18 @@ section,
 .service-details-2 .service-details .detail-item .icon-wrapper {
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), black 15%));
+  background: linear-gradient(
+    135deg,
+    var(--accent-color),
+    color-mix(in srgb, var(--accent-color), black 15%)
+  );
   border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 8px 25px color-mix(in srgb, var(--accent-color), transparent 70%);
+  box-shadow: 0 8px 25px
+    color-mix(in srgb, var(--accent-color), transparent 70%);
 }
 
 .service-details-2 .service-details .detail-item .icon-wrapper i {
@@ -4339,7 +4514,11 @@ section,
   transition: all 0.3s ease;
 }
 
-.service-details-2 .service-overview .treatment-areas .condition-tags .tag:hover {
+.service-details-2
+  .service-overview
+  .treatment-areas
+  .condition-tags
+  .tag:hover {
   background: var(--accent-color);
   color: var(--contrast-color);
   border-color: var(--accent-color);
@@ -4369,7 +4548,11 @@ section,
 
 .service-details-2 .action-card.primary {
   border-color: var(--accent-color);
-  background: linear-gradient(135deg, var(--surface-color), color-mix(in srgb, var(--accent-color), transparent 97%));
+  background: linear-gradient(
+    135deg,
+    var(--surface-color),
+    color-mix(in srgb, var(--accent-color), transparent 97%)
+  );
 }
 
 .service-details-2 .action-card.primary .card-header i {
@@ -4509,12 +4692,14 @@ section,
   text-align: center;
   height: 100%;
   transition: all 0.3s ease;
-  box-shadow: 0 5px 20px color-mix(in srgb, var(--default-color), transparent 90%);
+  box-shadow: 0 5px 20px
+    color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
 .doctors .doctor-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 15px 40px color-mix(in srgb, var(--default-color), transparent 80%);
+  box-shadow: 0 15px 40px
+    color-mix(in srgb, var(--default-color), transparent 80%);
 }
 
 .doctors .doctor-card:hover .doctor-overlay {
@@ -4680,7 +4865,8 @@ section,
   background-color: var(--surface-color);
   border-radius: 15px;
   padding: 60px 40px;
-  box-shadow: 0 5px 25px color-mix(in srgb, var(--default-color), transparent 90%);
+  box-shadow: 0 5px 25px
+    color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
 .appointmnet .booking-header {
@@ -4773,10 +4959,10 @@ section,
   }
 }
 
-.appointmnet .appointment-form .php-email-form input[type=text],
-.appointmnet .appointment-form .php-email-form input[type=email],
-.appointmnet .appointment-form .php-email-form input[type=tel],
-.appointmnet .appointment-form .php-email-form input[type=date],
+.appointmnet .appointment-form .php-email-form input[type="text"],
+.appointmnet .appointment-form .php-email-form input[type="email"],
+.appointmnet .appointment-form .php-email-form input[type="tel"],
+.appointmnet .appointment-form .php-email-form input[type="date"],
 .appointmnet .appointment-form .php-email-form select,
 .appointmnet .appointment-form .php-email-form textarea {
   color: var(--default-color);
@@ -4788,21 +4974,22 @@ section,
   transition: all 0.3s ease;
 }
 
-.appointmnet .appointment-form .php-email-form input[type=text]:focus,
-.appointmnet .appointment-form .php-email-form input[type=email]:focus,
-.appointmnet .appointment-form .php-email-form input[type=tel]:focus,
-.appointmnet .appointment-form .php-email-form input[type=date]:focus,
+.appointmnet .appointment-form .php-email-form input[type="text"]:focus,
+.appointmnet .appointment-form .php-email-form input[type="email"]:focus,
+.appointmnet .appointment-form .php-email-form input[type="tel"]:focus,
+.appointmnet .appointment-form .php-email-form input[type="date"]:focus,
 .appointmnet .appointment-form .php-email-form select:focus,
 .appointmnet .appointment-form .php-email-form textarea:focus {
   border-color: var(--accent-color);
-  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--accent-color), transparent 80%);
+  box-shadow: 0 0 0 0.2rem
+    color-mix(in srgb, var(--accent-color), transparent 80%);
   outline: none;
 }
 
-.appointmnet .appointment-form .php-email-form input[type=text]::placeholder,
-.appointmnet .appointment-form .php-email-form input[type=email]::placeholder,
-.appointmnet .appointment-form .php-email-form input[type=tel]::placeholder,
-.appointmnet .appointment-form .php-email-form input[type=date]::placeholder,
+.appointmnet .appointment-form .php-email-form input[type="text"]::placeholder,
+.appointmnet .appointment-form .php-email-form input[type="email"]::placeholder,
+.appointmnet .appointment-form .php-email-form input[type="tel"]::placeholder,
+.appointmnet .appointment-form .php-email-form input[type="date"]::placeholder,
 .appointmnet .appointment-form .php-email-form select::placeholder,
 .appointmnet .appointment-form .php-email-form textarea::placeholder {
   color: color-mix(in srgb, var(--default-color), transparent 70%);
@@ -4942,7 +5129,9 @@ section,
   opacity: 1;
 }
 
-.featured-testimonials .swiper-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active {
+.featured-testimonials
+  .swiper-pagination
+  .swiper-pagination-bullet.swiper-pagination-bullet-active {
   background-color: var(--accent-color);
   width: 20px;
   border-radius: 4px;
@@ -4974,7 +5163,7 @@ section,
 
 .testimonials .testimonial-item .stars {
   margin-bottom: 15px;
-  color: #FFD700;
+  color: #ffd700;
 }
 
 .testimonials .testimonial-item .stars i {
@@ -5015,7 +5204,12 @@ section,
   color: var(--heading-color);
 }
 
-.testimonials .testimonial-item .testimonial-footer .testimonial-author div span {
+.testimonials
+  .testimonial-item
+  .testimonial-footer
+  .testimonial-author
+  div
+  span {
   font-size: 14px;
   color: color-mix(in srgb, var(--default-color), transparent 30%);
 }
@@ -5045,11 +5239,21 @@ section,
     height: 45px;
   }
 
-  .testimonials .testimonial-item .testimonial-footer .testimonial-author div h5 {
+  .testimonials
+    .testimonial-item
+    .testimonial-footer
+    .testimonial-author
+    div
+    h5 {
     font-size: 16px;
   }
 
-  .testimonials .testimonial-item .testimonial-footer .testimonial-author div span {
+  .testimonials
+    .testimonial-item
+    .testimonial-footer
+    .testimonial-author
+    div
+    span {
     font-size: 13px;
   }
 
@@ -5138,7 +5342,8 @@ section,
 --------------------------------------------------------------*/
 .faq .faq-item {
   margin-bottom: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 90%);
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
@@ -5398,7 +5603,8 @@ section,
 
 .contact .contact-form-card .form-control:focus {
   border-color: var(--accent-color);
-  box-shadow: 0 0 0 0.25rem color-mix(in srgb, var(--accent-color), transparent 90%);
+  box-shadow: 0 0 0 0.25rem
+    color-mix(in srgb, var(--accent-color), transparent 90%);
 }
 
 .contact .contact-form-card .form-control::placeholder {
@@ -5670,7 +5876,11 @@ section,
   }
 }
 
-.terms-of-service .tos-content .content-section .prohibited-list .prohibited-item {
+.terms-of-service
+  .tos-content
+  .content-section
+  .prohibited-list
+  .prohibited-item {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -5679,12 +5889,22 @@ section,
   border-radius: 12px;
 }
 
-.terms-of-service .tos-content .content-section .prohibited-list .prohibited-item i {
+.terms-of-service
+  .tos-content
+  .content-section
+  .prohibited-list
+  .prohibited-item
+  i {
   color: #dc3545;
   font-size: 1.2rem;
 }
 
-.terms-of-service .tos-content .content-section .prohibited-list .prohibited-item span {
+.terms-of-service
+  .tos-content
+  .content-section
+  .prohibited-list
+  .prohibited-item
+  span {
   font-size: 0.95rem;
   color: color-mix(in srgb, var(--default-color), transparent 20%);
 }
@@ -5715,7 +5935,12 @@ section,
   font-size: 0.95rem;
 }
 
-.terms-of-service .tos-content .content-section .disclaimer-box ul li:last-child {
+.terms-of-service
+  .tos-content
+  .content-section
+  .disclaimer-box
+  ul
+  li:last-child {
   margin-bottom: 0;
 }
 
@@ -5752,7 +5977,11 @@ section,
 }
 
 .terms-of-service .tos-contact .contact-box {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color), transparent 95%) 0%, color-mix(in srgb, var(--accent-color), transparent 98%) 100%);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent-color), transparent 95%) 0%,
+    color-mix(in srgb, var(--accent-color), transparent 98%) 100%
+  );
   border-radius: 20px;
   padding: 40px;
   display: flex;
@@ -5810,7 +6039,11 @@ section,
   transition: all 0.3s;
 }
 
-.terms-of-service .tos-contact .contact-box .contact-content .contact-link:hover {
+.terms-of-service
+  .tos-contact
+  .contact-box
+  .contact-content
+  .contact-link:hover {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
@@ -5836,7 +6069,8 @@ section,
 .privacy .privacy-header {
   margin-bottom: 60px;
   text-align: center;
-  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 90%);
   padding-bottom: 40px;
 }
 
@@ -5926,7 +6160,8 @@ section,
   max-width: 800px;
   margin: 0 auto;
   padding-top: 40px;
-  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+  border-top: 1px solid
+    color-mix(in srgb, var(--default-color), transparent 90%);
 }
 
 .privacy .privacy-contact h2 {
@@ -6032,7 +6267,11 @@ section,
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background: linear-gradient(135deg, var(--surface-color) 0%, color-mix(in srgb, var(--accent-color), transparent 97%) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--surface-color) 0%,
+    color-mix(in srgb, var(--accent-color), transparent 97%) 100%
+  );
 }
 
 .error-404 .error-number {
@@ -6170,7 +6409,8 @@ section,
 
 .error-404 .helpful-links .link-item:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 30px color-mix(in srgb, var(--default-color), transparent 90%);
+  box-shadow: 0 8px 30px
+    color-mix(in srgb, var(--default-color), transparent 90%);
   color: var(--accent-color);
   border-color: color-mix(in srgb, var(--accent-color), transparent 70%);
 }
@@ -6217,4 +6457,8 @@ section,
   padding-top: 60px;
   padding-bottom: 60px;
   /* Add your styles here */
+}
+
+.imagine {
+  color: #dc3545;
 }
