@@ -10,6 +10,10 @@ function Header() {
     await logout();
     // console.log("Logout Successful");
   };
+
+  const chatBox = () => {
+    navigate("/chats");
+  };
   // console.log("User details : ", currentUser);
   return (
     <header id="header" className="header fixed-top">
@@ -56,8 +60,8 @@ function Header() {
               <li>
                 <a href="departments.html">Departments</a>
               </li>
-              <li>
-                <a href="services.html">Services</a>
+              <li onClick={chatBox}>
+                <a href="">Chat Box</a>
               </li>
               <li>
                 <a href="doctors.html">Doctors</a>
