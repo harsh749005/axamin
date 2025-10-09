@@ -93,7 +93,7 @@ function Services() {
                   <i className="bi bi-bandaid"></i>
                 </div>
                 <div className="service-info">
-                  <h4> Ai feedback on digonsis </h4>
+                  <h4> AI feedback on digonsis </h4>
                   <a href="#" className="service-link"></a>
                 </div>
               </motion.div>
