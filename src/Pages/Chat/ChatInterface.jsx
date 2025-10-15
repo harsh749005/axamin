@@ -8,21 +8,22 @@ const AxamineChatInterface = () => {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
   const [isTyping, setIsTyping] = useState(false);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth >= 1024);
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth < 1024) {
-        setIsSidebarOpen(false);
-      } else {
+      if (window.innerWidth >= 1024) {
         setIsSidebarOpen(true);
       }
     };
 
-    handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
 
   const handleNewChat = () => {
     setMessages([]);
@@ -44,16 +45,58 @@ const AxamineChatInterface = () => {
       sender: "user",
       timestamp: new Date(),
     };
-
     setMessages((prev) => [...prev, userMessage]);
     setMessage("");
     setIsTyping(true);
 
     setTimeout(() => {
+      // Sample responses with markdown formatting
       const responses = [
-        "Based on the symptoms you've described, here are my initial observations:\n\n• **Symptom Assessment**: The presentation suggests we should conduct further evaluation\n• **Recommended Tests**: Consider ordering relevant laboratory studies\n• **Next Steps**: Monitor the patient closely and reassess\n\nWould you like me to elaborate on any specific aspect?",
-        "I've analyzed the information provided. Here are key considerations:\n\n1. **Primary Concern**: The symptoms warrant immediate attention\n2. **Differential Diagnosis**: Multiple conditions should be considered\n3. **Treatment Approach**: A comprehensive care plan is recommended\n\nWhat additional details can I help you with?",
-        "Thank you for that information. Let me provide some insights:\n\n• This presentation is consistent with several possible conditions\n• Further diagnostic workup would be beneficial\n• Patient monitoring and follow-up are essential\n\nShall we discuss specific treatment options?",
+        `# Medical Analysis Response
+
+This is a **test response** for the medical chat interface.
+
+## Key Points:
+- Point one with important information
+- Point two with **bold emphasis**
+- Point three with additional details
+
+### Recommendations:
+1. First recommendation
+2. Second recommendation
+3. Third recommendation
+
+*Note: This is generated for testing purposes only.*`,
+
+        `## Symptom Analysis
+
+Based on your query, here are some considerations:
+
+**Primary Symptoms:**
+- Symptom A
+- Symptom B
+- Symptom C
+
+**Possible Diagnoses:**
+1. Diagnosis option 1
+2. Diagnosis option 2
+3. Diagnosis option 3
+
+> **Important:** This is for testing purposes only. Always consult with a healthcare professional.`,
+
+        `### Lab Results Interpretation
+
+Your query has been received. Here's a sample formatted response:
+
+**Test Parameters:**
+- Parameter 1: Normal range
+- Parameter 2: Slightly elevated
+- Parameter 3: Within limits
+
+**Analysis:**
+The results show some interesting patterns that would require further investigation.
+
+*This chat is generated for testing purposes only.*`,
       ];
 
       const aiResponse = {
@@ -61,27 +104,22 @@ const AxamineChatInterface = () => {
         sender: "ai",
         timestamp: new Date(),
       };
-
       setMessages((prev) => [...prev, aiResponse]);
       setIsTyping(false);
-    }, 1500 + Math.random() * 1000);
+    }, 1500);
   };
 
   return (
     <div className="flex h-screen bg-white font-sans overflow-hidden">
-      {/* Sidebar */}
       <Sidebar
         isOpen={isSidebarOpen}
-        onToggle={() => setIsSidebarOpen(!isSidebarOpen)}
+        onToggle={toggleSidebar}
         onNewChat={handleNewChat}
       />
 
-      {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
-        {/* Header */}
-        <ChatHeader isSidebarOpen={isSidebarOpen} />
+        <ChatHeader onToggle={toggleSidebar} />
 
-        {/* Chat Container */}
         <div className="flex-1 flex flex-col bg-white overflow-hidden">
           <ChatArea
             messages={messages}
@@ -108,22 +146,39 @@ const AxamineChatInterface = () => {
             transform: translateY(0);
           }
         }
-        
+
         .animate-fadeIn {
           animation: fadeIn 0.3s ease-out;
         }
 
-        .scrollbar-thin::-webkit-scrollbar {
-          width: 6px;
+        /* Markdown styling */
+        .prose {
+          color: inherit;
         }
 
-        .scrollbar-thumb-gray-300::-webkit-scrollbar-thumb {
-          background-color: #d1d5db;
-          border-radius: 3px;
+        .prose h1, .prose h2, .prose h3 {
+          margin-top: 0.5rem;
+          margin-bottom: 0.5rem;
+          font-weight: 600;
         }
 
-        .scrollbar-track-transparent::-webkit-scrollbar-track {
-          background-color: transparent;
+        .prose h1 {
+          font-size: 1.25rem;
+        }
+
+        .prose h2 {
+          font-size: 1.125rem;
+        }
+
+        .prose h3 {
+          font-size: 1rem;
+        }
+
+        .prose blockquote {
+          border-left: 3px solid #3b82f6;
+          padding-left: 1rem;
+          margin: 0.5rem 0;
+          font-style: italic;
         }
       `}</style>
     </div>
