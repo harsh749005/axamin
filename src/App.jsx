@@ -1,4 +1,4 @@
-import "./App.css";
+// import "./App.css";
 import "./main.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import SignIn from "../src/auth/SignIn.jsx";
