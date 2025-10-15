@@ -1,10 +1,22 @@
 import React from "react";
-import { Activity, FileText, Brain, Calendar } from "lucide-react";
+import {
+  Menu,
+  Plus,
+  Activity,
+  FileText,
+  Settings,
+  MessageSquare,
+  Folder,
+  Box,
+  Brain,
+  Calendar,
+} from "lucide-react";
 
 const SuggestionCard = ({ icon, text, onClick }) => (
   <button
     onClick={onClick}
-    className="bg-white border border-gray-200 hover:border-blue-300 hover:shadow-lg rounded-2xl p-4 sm:p-6 text-left transition-all duration-200 group"
+    className="bg-white border-2 border-gray-200  hover:border-blue-300 hover:shadow-lg p-4 sm:p-6 text-left transition-all duration-200 group"
+    style={{ borderRadius: "12px" }}
   >
     <div className="mb-3">{icon}</div>
     <p className="text-gray-800 text-sm font-medium leading-relaxed">{text}</p>
