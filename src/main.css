@@ -928,9 +928,9 @@ section,
 .section {
   color: var(--default-color);
   background-color: var(--background-color);
-  padding: 60px 0;
+  padding: 80px 0;
   scroll-margin-top: 90px;
-  overflow: clip;
+  overflow: visible;
 }
 
 @media (max-width: 1199px) {
@@ -991,11 +991,12 @@ section,
 # Hero Section
 --------------------------------------------------------------*/
 .hero {
-  margin-top: 50px;
+  margin-top: 90px;
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100vh - 90px);
   display: flex;
   align-items: center;
+  padding: 80px 0;
   background: linear-gradient(
     135deg,
     var(--surface-color) 0%,
