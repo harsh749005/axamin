@@ -56,6 +56,9 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
   return (
     // Modal card with relative positioning for the close button
     <div className="relative bg-white p-6 sm:p-8 rounded-xl shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto animate-fadeIn">
+      <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 text-center">
+        Patient Medical Form
+      </h2>
       {/* Close Button */}
       <button
         type="button"
@@ -79,9 +82,6 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
         </svg>
       </button>
 
-      <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 text-center">
-        Patient Medical Form
-      </h2>
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8 gap-y-4">
           {/* Left Column */}
@@ -186,7 +186,7 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
                       <span className="truncate pr-2">{file.name}</span>
                       <button
                         type="button"
-                        className="flex-shrink-0 ml-2 bg-red-500 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center hover:bg-red-600 text-xs transition-colors"
+                        className="flex-shrink-0 ml-2 bg-red-600 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center hover:bg-red-900 text-xs transition-colors"
                         onClick={() => removeFile(index)}
                       >
                         x
@@ -235,7 +235,7 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
         <div className="mt-8">
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
+            className="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-2xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
           >
             Submit
           </button>

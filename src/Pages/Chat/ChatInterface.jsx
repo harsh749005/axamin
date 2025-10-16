@@ -47,13 +47,13 @@ const AxamineChatInterface = () => {
     setPatientData(formData);
     setShowForm(false);
     console.log("Patient data received:", formData);
-    setMessages([
-      {
-        text: "Thank you. Based on the information provided, how can I help you today?",
-        sender: "ai",
-        timestamp: new Date(),
-      },
-    ]);
+    // setMessages([
+    //   {
+    //     text: "Thank you. Based on the information provided, how can I help you today?",
+    //     sender: "ai",
+    //     timestamp: new Date(),
+    //   },
+    // ]);
   };
 
   const handleCloseForm = () => {

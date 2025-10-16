@@ -7,7 +7,7 @@ function SpecialityCard({ img, alt, content, title, fNum }) {
       whileInView={{ x: 0, opacity: 1, scale: 1 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
       viewport={{ once: true, amount: 0.4 }}
-      className="col-lg-6"
+      className="w-full lg:w-1/2 px-4"
       data-aos="zoom-in"
       data-aos-delay="100"
     >
@@ -24,7 +24,7 @@ function SpecialityCard({ img, alt, content, title, fNum }) {
           </a>
         </div>
         <div className="specialty-visual">
-          <img src={img} alt={alt} className="img-fluid" />
+          <img src={img} alt={alt} className="w-full h-auto" />
           <div className="visual-overlay">
             <i className="bi bi-heart-pulse"></i>
           </div>
