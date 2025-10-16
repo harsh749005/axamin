@@ -42,7 +42,7 @@ const ChatInput = ({ message, setMessage, handleSendMessage, disabled }) => {
             <button
               onClick={handleSendMessage}
               disabled={!message.trim() || disabled}
-              className={`ml-2 p-2 rounded-full transition-all flex-shrink-0 ${
+              className={`ml-2 p-2 rounded-lg transition-all flex-shrink-0 ${
                 message.trim() && !disabled
                   ? "bg-blue-600 text-white rounded hover:bg-blue-700"
                   : "text-gray-400 cursor-not-allowed"

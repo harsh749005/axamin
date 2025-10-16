@@ -74,19 +74,18 @@ const Sidebar = ({ isOpen, onToggle, onNewChat }) => {
               <div className="space-y-1 gap-1">
                 <button
                   onClick={onNewChat}
-                  className="w-full flex items-center space-x-3 bg-blue-500 hover:bg-blue-600 px-3 py-2.5 transition-all duration-200 shadow-sm hover:shadow"
-                  style={{ borderRadius: "20px" }}
+                  className="w-full flex items-center space-x-3 rounded-2xl bg-blue-500 hover:bg-blue-600 px-3 py-2.5 transition-all duration-200 shadow-sm hover:shadow"
                 >
                   <Plus className="w-5 h-5 text-white flex-shrink-0" />
                   <span className="font-medium text-sm text-white">
                     New consultation
                   </span>
                 </button>
-                <button className="w-full flex items-center space-x-3 text-gray-700 hover:bg-gray-100 px-3 py-2.5 rounded-lg transition-all duration-200">
+                <button className="w-full flex items-center space-x-3 text-gray-700 hover:bg-gray-200 px-3 py-2.5 hover:rounded-2xl transition-all duration-200">
                   <Activity className="w-5 h-5 text-blue-600 flex-shrink-0" />
                   <span className="text-sm font-medium">Symptom Analysis</span>
                 </button>
-                <button className="w-full flex items-center space-x-3 text-gray-700 hover:bg-gray-100 px-3 py-2.5 rounded-lg transition-all duration-200">
+                <button className="w-full flex items-center space-x-3 text-gray-700 hover:bg-gray-200 px-3 py-2.5 hover:rounded-2xl transition-all duration-200">
                   <FileText className="w-5 h-5 text-green-600 flex-shrink-0" />
                   <span className="text-sm font-medium">Lab Results</span>
                 </button>
@@ -95,22 +94,21 @@ const Sidebar = ({ isOpen, onToggle, onNewChat }) => {
               <div className="hidden lg:flex flex-col space-y-1">
                 <button
                   onClick={onNewChat}
-                  className="hidden lg:flex w-full items-center bg-blue-500 hover:bg-blue-600 justify-center p-2.5  transition-all duration-200 shadow-sm hover:shadow"
+                  className="hidden lg:flex w-full items-center rounded-2xl bg-blue-500 hover:bg-blue-600 justify-center p-2.5  transition-all duration-200 shadow-sm hover:shadow"
                   title="New consultation"
                   aria-label="New consultation"
-                  style={{ borderRadius: "20px" }}
                 >
                   <Plus className="w-5 h-5 text-white" />
                 </button>
                 <button
-                  className="w-full flex items-center justify-center hover:bg-gray-100 p-2.5 rounded-lg transition-all duration-200"
+                  className="w-full flex items-center justify-center hover:bg-gray-200 p-2.5 hover:rounded-2xl transition-all duration-200"
                   title="Symptom Analysis"
                   aria-label="Symptom Analysis"
                 >
                   <Activity className="w-5 h-5 text-blue-600" />
                 </button>
                 <button
-                  className="w-full flex items-center justify-center hover:bg-gray-100 p-2.5 rounded-lg transition-all duration-200"
+                  className="w-full flex items-center justify-center hover:bg-gray-200 p-2.5 hover:rounded-2xl transition-all duration-200"
                   title="Lab Results"
                   aria-label="Lab Results"
                 >
@@ -135,7 +133,7 @@ const Sidebar = ({ isOpen, onToggle, onNewChat }) => {
                   {recentChats.map((chat, index) => (
                     <button
                       key={index}
-                      className="w-full text-left px-3 py-2.5 text-gray-700 hover:bg-gray-100 hover:rounded transition-all duration-200 group"
+                      className="w-full text-left px-3 py-2.5 text-gray-700 hover:bg-gray-200 hover:rounded-2xl transition-all duration-200 group"
                     >
                       <span className="text-sm truncate block">{chat}</span>
                     </button>
