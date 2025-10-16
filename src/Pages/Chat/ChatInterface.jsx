@@ -3,23 +3,62 @@ import Sidebar from "../../Components/Chat interface components/SideBar/SideBar"
 import ChatHeader from "../../Components/Chat interface components/ChatHeader/ChatHeader";
 import ChatArea from "../../Components/Chat interface components/ChatArea/ChatArea";
 import ChatInput from "../../Components/Chat interface components/ChatInput/ChatInput";
+import main from "../../js/gemini.js";
+import PatientForm from "../../Components/Patient Form/PatientForm.jsx";
 
 const AxamineChatInterface = () => {
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
   const [isTyping, setIsTyping] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth >= 1024);
+  const [showForm, setShowForm] = useState(true);
+  const [patientData, setPatientData] = useState(null);
 
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
-        setIsSidebarOpen(true);
+        setIsSidebarOpen(false);
       }
     };
-
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  // --- NEW: useEffect to handle the 'Escape' key press ---
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setShowForm(false); // Close the form
+      }
+    };
+
+    // Add event listener only when the form is visible
+    if (showForm) {
+      document.addEventListener("keydown", handleKeyDown);
+    }
+
+    // Cleanup: Remove event listener when the form is hidden or component unmounts
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showForm]); // Rerun this effect only when showForm changes
+
+  const handleFormSubmit = (formData) => {
+    setPatientData(formData);
+    setShowForm(false);
+    console.log("Patient data received:", formData);
+    setMessages([
+      {
+        text: "Thank you. Based on the information provided, how can I help you today?",
+        sender: "ai",
+        timestamp: new Date(),
+      },
+    ]);
+  };
+
+  const handleCloseForm = () => {
+    setShowForm(false);
+  };
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
@@ -28,6 +67,7 @@ const AxamineChatInterface = () => {
   const handleNewChat = () => {
     setMessages([]);
     setMessage("");
+    setShowForm(true);
     if (window.innerWidth < 1024) {
       setIsSidebarOpen(false);
     }
@@ -39,87 +79,45 @@ const AxamineChatInterface = () => {
 
   const handleSendMessage = async () => {
     if (!message.trim() || isTyping) return;
-
     const userMessage = {
       text: message,
       sender: "user",
       timestamp: new Date(),
     };
+    const userMessageText = message;
     setMessages((prev) => [...prev, userMessage]);
     setMessage("");
     setIsTyping(true);
-
-    setTimeout(() => {
-      // Sample responses with markdown formatting
-      const responses = [
-        `# Medical Analysis Response
-
-This is a **test response** for the medical chat interface.
-
-## Key Points:
-- Point one with important information
-- Point two with **bold emphasis**
-- Point three with additional details
-
-### Recommendations:
-1. First recommendation
-2. Second recommendation
-3. Third recommendation
-
-*Note: This is generated for testing purposes only.*`,
-
-        `## Symptom Analysis
-
-Based on your query, here are some considerations:
-
-**Primary Symptoms:**
-- Symptom A
-- Symptom B
-- Symptom C
-
-**Possible Diagnoses:**
-1. Diagnosis option 1
-2. Diagnosis option 2
-3. Diagnosis option 3
-
-> **Important:** This is for testing purposes only. Always consult with a healthcare professional.`,
-
-        `### Lab Results Interpretation
-
-Your query has been received. Here's a sample formatted response:
-
-**Test Parameters:**
-- Parameter 1: Normal range
-- Parameter 2: Slightly elevated
-- Parameter 3: Within limits
-
-**Analysis:**
-The results show some interesting patterns that would require further investigation.
-
-*This chat is generated for testing purposes only.*`,
-      ];
-
+    try {
+      const aiResponseText = await main(userMessageText);
       const aiResponse = {
-        text: responses[Math.floor(Math.random() * responses.length)],
+        text: aiResponseText,
         sender: "ai",
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, aiResponse]);
+    } catch (error) {
+      console.error("Error getting AI response:", error);
+      const errorResponse = {
+        text: "Sorry, I encountered an error. Please try again.",
+        sender: "ai",
+        timestamp: new Date(),
+      };
+      setMessages((prev) => [...prev, errorResponse]);
+    } finally {
       setIsTyping(false);
-    }, 1500);
+    }
   };
 
   return (
-    <div className="flex h-screen bg-white font-sans overflow-hidden">
+    <div className="relative flex h-screen bg-white font-sans overflow-hidden">
       <Sidebar
         isOpen={isSidebarOpen}
         onToggle={toggleSidebar}
         onNewChat={handleNewChat}
       />
-
       <div className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden">
         <ChatHeader onToggle={toggleSidebar} />
-
         <div className="flex-1 flex flex-col bg-white overflow-hidden">
           <ChatArea
             messages={messages}
@@ -134,52 +132,30 @@ The results show some interesting patterns that would require further investigat
           />
         </div>
       </div>
-
+      {showForm && (
+        <div
+          style={{
+            backgroundColor: "rgba(0, 0, 0, 0.6)", // Semi-transparent black
+            backdropFilter: "blur(5px)", // Blurs the content behind it
+            WebkitBackdropFilter: "blur(5px)", // For Safari support
+          }}
+          className="absolute inset-0 z-50 flex items-center justify-center p-4"
+        >
+          <PatientForm
+            onFormSubmit={handleFormSubmit}
+            onClose={handleCloseForm}
+          />
+        </div>
+      )}
       <style>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-fadeIn {
-          animation: fadeIn 0.3s ease-out;
-        }
-
-        /* Markdown styling */
-        .prose {
-          color: inherit;
-        }
-
-        .prose h1, .prose h2, .prose h3 {
-          margin-top: 0.5rem;
-          margin-bottom: 0.5rem;
-          font-weight: 600;
-        }
-
-        .prose h1 {
-          font-size: 1.25rem;
-        }
-
-        .prose h2 {
-          font-size: 1.125rem;
-        }
-
-        .prose h3 {
-          font-size: 1rem;
-        }
-
-        .prose blockquote {
-          border-left: 3px solid #3b82f6;
-          padding-left: 1rem;
-          margin: 0.5rem 0;
-          font-style: italic;
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fadeIn { animation: fadeIn 0.3s ease-out; }
+        .prose { color: inherit; }
+        .prose h1, .prose h2, .prose h3 { margin-top: 0.5rem; margin-bottom: 0.5rem; font-weight: 600; }
+        .prose h1 { font-size: 1.25rem; }
+        .prose h2 { font-size: 1.125rem; }
+        .prose h3 { font-size: 1rem; }
+        .prose blockquote { border-left: 3px solid #3b82f6; padding-left: 1rem; margin: 0.5rem 0; font-style: italic; }
       `}</style>
     </div>
   );
