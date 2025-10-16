@@ -1,27 +1,26 @@
 import React from "react";
 import { logout } from "../../utils/authHelpers";
-// import { useAuth } from "../../contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
+import logo from "../../assets/logo.png";
+
 function Header() {
-  // const { currentUser } = useAuth();
   const navigate = useNavigate();
   const Logout = async () => {
     navigate("/signin");
     await logout();
-    // console.log("Logout Successful");
   };
 
   const chatBox = () => {
     navigate("/chats");
   };
-  // console.log("User details : ", currentUser);
+
   return (
     <header id="header" className="header fixed-top">
       <div className="topbar flex items-center dark-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex justify-center md:justify-between">
           <div className="contact-info flex items-center">
             <i className="bi bi-envelope flex items-center">
-              <a href="axamineai@example.com">axamineai@gmail.com</a>
+              <a href="mailto:axamineai@gmail.com">axamineai@gmail.com</a>
             </i>
           </div>
           <div className="social-links hidden md:flex items-center">
@@ -43,8 +42,9 @@ function Header() {
 
       <div className="branding flex items-center">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between relative">
-          <a href="index.html" className="logo flex items-center">
-            <h1 className="sitename">Axamine AI </h1>
+          <a href="/" className="logo flex items-center gap-2">
+            <img src={logo} alt="Axamine AI Logo" className="h-10 w-10" />
+            <h1 className="sitename">Axamine AI</h1>
           </a>
 
           <nav id="navmenu" className="navmenu">

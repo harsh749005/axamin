@@ -22,14 +22,13 @@ function Services() {
       </motion.div>
 
       <div className="container" data-aos="fade-up" data-aos-delay="100">
-        <div className="row g-0">
+        <div className="row g-4">
           <div className="col-lg-8" data-aos="fade-right" data-aos-delay="200">
             <motion.div
               initial={{ x: -200, opacity: 0 }}
-              // animate={{x:0,opacity:1}}
-              transition={{ duration: 0.8, ease: "linear" }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.56 }}
+              viewport={{ once: true, amount: 0.3 }}
               className="featured-service-main"
             >
               <div className="service-image-wrapper">
@@ -67,7 +66,8 @@ function Services() {
               <motion.div
                 initial={{ opacity: 0, y: 100 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: "linear" }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                viewport={{ once: true, amount: 0.5 }}
                 className="service-item"
                 data-aos="fade-up"
                 data-aos-delay="400"
@@ -76,15 +76,16 @@ function Services() {
                   <i className="bi bi-capsule"></i>
                 </div>
                 <div className="service-info">
-                  <h4> Expert guidance </h4>
-                  <a href="#" className="service-link"></a>
+                  <h4>Expert Guidance</h4>
+                  <p>Professional medical AI assistance</p>
                 </div>
               </motion.div>
 
               <motion.div
                 initial={{ opacity: 0, y: 100 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: "linear", delay: 1 }}
+                transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+                viewport={{ once: true, amount: 0.5 }}
                 className="service-item"
                 data-aos="fade-up"
                 data-aos-delay="500"
@@ -93,60 +94,50 @@ function Services() {
                   <i className="bi bi-bandaid"></i>
                 </div>
                 <div className="service-info">
-                  <h4> AI feedback on digonsis </h4>
-                  <a href="#" className="service-link"></a>
+                  <h4>AI Feedback on Diagnosis</h4>
+                  <p>Intelligent diagnostic support</p>
                 </div>
               </motion.div>
-
-              <div className="col-lg-4" data-aos="fade-up" data-aos-delay="100">
-                <div className="department-highlight">
-                  <div className="highlight-icon">
-                    <i className="bi bi-shield-plus"></i>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 100 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: "linear" }}
-            className="specialties-grid"
-            data-aos="fade-up"
-            data-aos-delay="300"
-          >
-            <div className="row align-items-center">
-              <ServiceCard
-                title={"Expert Care"}
-                img={nullImg}
-                alt={"Maternal Care"}
-              />
-
-              <ServiceCard
-                title={"talk with AI for diagnosis"}
-                img={nullImg}
-                alt={"Vaccination"}
-              />
-
-              <ServiceCard
-                title={"Emergency Care"}
-                img={nullImg}
-                alt={"Emergency Care"}
-              />
-
-              <ServiceCard
-                title={"Advanced Technology"}
-                img={nullImg}
-                alt={"Advanced Technology"}
-              />
-            </div>
-          </motion.div>
         </div>
-      </div>
 
-      <div className="text-center mt-5" data-aos="fade-up" data-aos-delay="700">
-        <i className="bi bi-arrow-right"></i>
+        <motion.div
+          initial={{ opacity: 0, y: 100 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          viewport={{ once: true, amount: 0.3 }}
+          className="specialties-grid mt-5"
+          data-aos="fade-up"
+          data-aos-delay="300"
+        >
+          <div className="row g-4">
+            <ServiceCard
+              title={"Expert Care"}
+              img={nullImg}
+              alt={"Maternal Care"}
+            />
+
+            <ServiceCard
+              title={"Talk with AI for Diagnosis"}
+              img={nullImg}
+              alt={"Vaccination"}
+            />
+
+            <ServiceCard
+              title={"Emergency Care"}
+              img={nullImg}
+              alt={"Emergency Care"}
+            />
+
+            <ServiceCard
+              title={"Advanced Technology"}
+              img={nullImg}
+              alt={"Advanced Technology"}
+            />
+          </div>
+        </motion.div>
       </div>
     </section>
   );
