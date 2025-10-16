@@ -2,7 +2,11 @@ import React from "react";
 import { motion } from "framer-motion";
 function DepHighligh({ content, title }) {
   return (
-    <div className="col-lg-4" data-aos="fade-up" data-aos-delay="300">
+    <div
+      className="w-full lg:w-1/3 px-4"
+      data-aos="fade-up"
+      data-aos-delay="300"
+    >
       <motion.div
         initial={{ opacity: 0, y: 100 }}
         whileInView={{ opacity: 1, y: 0 }}

@@ -17,14 +17,14 @@ function Header() {
   // console.log("User details : ", currentUser);
   return (
     <header id="header" className="header fixed-top">
-      <div className="topbar d-flex align-items-center dark-background">
-        <div className="container d-flex justify-content-center justify-content-md-between">
-          <div className="contact-info d-flex align-items-center">
-            <i className="bi bi-envelope d-flex align-items-center">
+      <div className="topbar flex items-center dark-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex justify-center md:justify-between">
+          <div className="contact-info flex items-center">
+            <i className="bi bi-envelope flex items-center">
               <a href="axamineai@example.com">axamineai@gmail.com</a>
             </i>
           </div>
-          <div className="social-links d-none d-md-flex align-items-center">
+          <div className="social-links hidden md:flex items-center">
             <a href="#" className="twitter">
               <i className="bi bi-twitter-x"></i>
             </a>
@@ -41,9 +41,9 @@ function Header() {
         </div>
       </div>
 
-      <div className="branding d-flex align-items-cente">
-        <div className="container position-relative d-flex align-items-center justify-content-between">
-          <a href="index.html" className="logo d-flex align-items-center">
+      <div className="branding flex items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between relative">
+          <a href="index.html" className="logo flex items-center">
             <h1 className="sitename">Axamine AI </h1>
           </a>
 

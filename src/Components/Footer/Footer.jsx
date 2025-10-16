@@ -1,22 +1,19 @@
 import FooLinks from "./FooLinks";
-import {motion} from "framer-motion";
+import { motion } from "framer-motion";
 function Footer() {
   return (
     <footer id="footer" className="footer-16 footer position-relative">
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 100 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: "linear" }}
-        className="container"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
       >
         <div className="footer-main" data-aos="fade-up" data-aos-delay="100">
-          <div className="row align-items-start">
-            <div className="col-lg-5">
+          <div className="flex flex-wrap -mx-4">
+            <div className="w-full lg:w-5/12 px-4">
               <div className="brand-section">
-                <a
-                  href="index.html"
-                  className="logo d-flex align-items-center mb-4"
-                >
+                <a href="index.html" className="flex items-center mb-4">
                   <span className="sitename">Axamine ai</span>
                 </a>
                 <p className="brand-description">
@@ -42,9 +39,9 @@ function Footer() {
               </div>
             </div>
 
-            <div className="col-lg-7">
+            <div className="w-full lg:w-7/12 px-4">
               <div className="footer-nav-wrapper">
-                <div className="row">
+                <div className="flex flex-wrap -mx-4">
                   <FooLinks
                     title="Studio"
                     l1="Our Journey"
@@ -112,10 +109,14 @@ function Footer() {
         transition={{ duration: 0.4, ease: "linear" }}
         className="footer-bottom"
       >
-        <div className="container">
-          <div className="bottom-content" data-aos="fade-up" data-aos-delay="300">
-            <div className="row align-items-center">
-              <div className="col-lg-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            className="bottom-content"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div className="flex flex-wrap items-center -mx-4">
+              <div className="w-full lg:w-1/2 px-4">
                 <div className="copyright">
                   <p>
                     © <span className="sitename">axamine ai</span>. All rights
@@ -124,7 +125,7 @@ function Footer() {
                 </div>
               </div>
 
-              <div className="col-lg-6">
+              <div className="w-full lg:w-1/2 px-4">
                 <div className="legal-links">
                   <a href="#">Privacy Policy</a>
                   <a href="#">Terms of Service</a>
