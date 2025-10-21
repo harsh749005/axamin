@@ -19,6 +19,11 @@ export const signup = async (email, password) => {
   });
 };
 
+//Create a new user
+export async function signUpWithEmail(email, password) {
+  return createUserWithEmailAndPassword(auth, email, password);
+}
+
 // Login
 export function login(email, password) {
   return signInWithEmailAndPassword(auth, email, password);
@@ -30,9 +35,15 @@ export function logout() {
 }
 
 // Google Sign-in
-export function signInWithGoogle() {
+export async function signInWithGoogle() {
   const provider = new GoogleAuthProvider();
-  return signInWithPopup(auth, provider);
+  try {
+    const result = await signInWithPopup(auth, provider);
+    console.log("Google sign-in successfull: ", result.user);
+    return result.user;
+  } catch (error) {
+    console.error("Error while signing through google-signin: ", error);
+  }
 }
 
 // Password reset

@@ -9,10 +9,21 @@ import {
   Clock,
   Star,
 } from "lucide-react";
+import logo from "../assets/logo.png";
 
-import { login } from "../utils/authHelpers";
+import { login, signInWithGoogle } from "../utils/authHelpers";
 import { useNavigate } from "react-router-dom";
-
+// import { tr } from "motion/react-client";
+const GoogleIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    height="24"
+    width="24"
+    viewBox="0 0 640 640"
+  >
+    <path d="M564 325.8C564 467.3 467.1 568 324 568C186.8 568 76 457.2 76 320C76 182.8 186.8 72 324 72C390.8 72 447 96.5 490.3 136.9L422.8 201.8C334.5 116.6 170.3 180.6 170.3 320C170.3 406.5 239.4 476.6 324 476.6C422.2 476.6 459 406.2 464.8 369.7L324 369.7L324 284.4L560.1 284.4C562.4 297.1 564 309.3 564 325.8z" />
+  </svg>
+);
 export default function SignIn() {
   const emailRef = useRef();
   const passwordRef = useRef();
@@ -52,6 +63,19 @@ export default function SignIn() {
     }
   }
 
+  async function handleGoogleSignIn() {
+    setIsLoading(true);
+    try {
+      setError("");
+      await signInWithGoogle();
+      navigate("/");
+    } catch (err) {
+      setError("Failed to sign in with Google. Please try again.");
+      console.err(err);
+    } finally {
+      setIsLoading(false);
+    }
+  }
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 flex items-center justify-center p-4">
       {/* Background Pattern */}
@@ -65,8 +89,8 @@ export default function SignIn() {
         <div className="relative z-10 bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 lg:p-12 border border-white/20">
           {/* Logo and Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl mb-6 shadow-lg">
-              <Stethoscope className="w-8 h-8 text-white" />
+            <div className="inline-flex items-center justify-center border-0 w-16 h-16 bg-transparent  mb-6 ">
+              <img src={logo} alt="logo" className="border-0 " />
             </div>
             <h1 className="text-3xl font-bold text-gray-900 mb-2">
               Welcome, Axamine AI
@@ -162,6 +186,20 @@ export default function SignIn() {
               )}
             </button>
 
+            <div className="relative flex items-center py-2">
+              <div className="flex-grow border-t border-gray-300"></div>
+              <span className="flex-shrink mx-4 text-gray-500 text-sm">OR</span>
+              <div className="flex-grow border-t border-gray-300"></div>
+            </div>
+
+            <button
+              onClick={handleGoogleSignIn}
+              disabled={isLoading}
+              className="w-full flex items-center justify-center bg-white text-gray-700 py-3 px-6 rounded-xl font-semibold text-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transform gap-2 hover:scale-105 transition-all duration-200 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            >
+              <GoogleIcon />
+              Sign In with Google
+            </button>
             {/* Sign Up Link */}
             <div className="text-center pt-4 border-t border-gray-200">
               <p className="text-gray-600">

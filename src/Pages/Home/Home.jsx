@@ -1,28 +1,21 @@
 import React from "react";
-import {
-  Action,
-  Department,
-  Hero,
-  HomeAbout,
-  Services,
-} from "../pageIndex";
+import { Action, Department, Hero, HomeAbout, Services } from "../pageIndex";
 import "../../main.css";
 import { FooLinks, Footer, Header } from "../../Components/compIndex";
 // import { useAuth } from "../../contexts/useAuth";
 const Home = () => {
-    // const { currentUser } = useAuth();
+  // const { currentUser } = useAuth();
   return (
     <>
-    <Header/>
-      <Hero />
+      <Header />
+      {/* <Hero />
       <HomeAbout />
       <Department />
       <Services />
       <Action />
-      <Footer />
-
+      <Footer /> */}
     </>
   );
 };
 
-export default Home
+export default Home;

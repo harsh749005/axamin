@@ -5,7 +5,11 @@ export default {
   // Use export default instead of module.exports
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        "axamine-blue": "#155dfc",
+      },
+    },
   },
   plugins: [
     typography, // Add the imported plugin here
