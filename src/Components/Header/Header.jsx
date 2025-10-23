@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 // Assuming you have these helpers and assets
-// import { logout } from "../../utils/authHelpers";
+import { logout } from "../../utils/authHelpers";
 
 // Importing icons from lucide-react
 import {
@@ -19,17 +19,6 @@ import {
 } from "lucide-react";
 import logo from "../../assets/logo.png";
 
-// Mockup of auth functions for demonstration
-const logout = async () => {
-  console.log("User logged out");
-  // In a real app, you'd clear tokens here
-};
-
-// --- USING PLACEHOLDER URLS ---
-// The 'logo' import was removed to fix a compilation error in the preview environment.
-// Replace 'logoImageUrl' with 'logo' from your local import when running in your own project.
-const logoImageUrl =
-  "https://placehold.co/40x40/155dfc/FFFFFF?text=A&font=raleway";
 const userAvatarUrl = "https://placehold.co/40x40/EFEFEF/333333?text=U";
 
 export default function Header() {
@@ -38,7 +27,6 @@ export default function Header() {
   // --- STATE MANAGEMENT ---
   // In a real app, this would come from an AuthContext or similar
   const [isLoggedIn, setIsLoggedIn] = useState(true);
-
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMorePagesOpen, setIsMorePagesOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -53,7 +41,7 @@ export default function Header() {
     await logout();
     setIsLoggedIn(false); // Update state
     setIsProfileOpen(false);
-    navigate("/signin");
+    // navigate("/signin");
   };
 
   const handleLogin = () => {
@@ -77,12 +65,20 @@ export default function Header() {
       if (profileRef.current && !profileRef.current.contains(event.target)) {
         setIsProfileOpen(false);
       }
+      // Close mobile menu when clicking outside
+      if (
+        mobileMenuRef.current &&
+        !mobileMenuRef.current.contains(event.target) &&
+        isMobileMenuOpen
+      ) {
+        setIsMobileMenuOpen(false);
+      }
     };
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
+  }, [isMobileMenuOpen]);
 
   // --- EFFECT TO PREVENT SCROLLING WHEN MOBILE MENU IS OPEN ---
   useEffect(() => {
@@ -112,7 +108,13 @@ export default function Header() {
         About
       </a>
       <a
-        onClick={() => handleNavigate("/chats")}
+        onClick={() => {
+          if (isLoggedIn) {
+            handleNavigate("/chats");
+          } else {
+            alert("Please login to use the chat box.");
+          }
+        }}
         className={isMobile ? mobileLinkStyle : desktopLinkStyle}
       >
         Chat Box
@@ -142,7 +144,10 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
           <div className="flex items-center text-sm gap-2">
             <Mail size={16} />
-            <a href="mailto:axamineai@gmail.com" className="hover:underline">
+            <a
+              href="mailto:axamineai@gmail.com"
+              className="hover:underline hidden sm:inline" // Hides text on xs screens
+            >
               axamineai@gmail.com
             </a>
           </div>
@@ -168,8 +173,14 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
           {/* Logo */}
           <a href="/" className="flex items-center flex-shrink-0 gap-1.5">
-            <img src={logo} alt="Axamine AI Logo" className="h-9 w-auto" />
-            <span className="text-2xl font-bold text-black ">Axamine AI</span>
+            <img
+              src={logo}
+              alt="Axamine AI Logo"
+              className="h-8 sm:h-9 w-auto" // Responsive logo size
+            />
+            <span className="text-xl sm:text-2xl font-bold text-black ">
+              Axamine AI
+            </span>
           </a>
 
           {/* Desktop Navigation */}
@@ -202,7 +213,7 @@ export default function Header() {
                       </a>
                       <button
                         onClick={handleLogout}
-                        className="w-full text-left flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50"
+                        className="w-full text-left flex items-center gap-2 px-4 py-2 text-sm  text-red-600 hover:bg-red-50"
                       >
                         <LogOut size={16} /> Logout
                       </button>
@@ -213,7 +224,7 @@ export default function Header() {
             ) : (
               <button
                 onClick={handleLogin}
-                className="flex items-center gap-2 px-4 py-2 bg-[#155dfc] text-white rounded-md font-semibold hover:bg-opacity-90 transition-colors duration-300"
+                className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-md font-semibold hover:bg-opacity-90 transition-colors duration-300"
               >
                 <LogIn size={16} /> Login
               </button>
@@ -232,16 +243,28 @@ export default function Header() {
         </div>
       </div>
 
+      {/* Mobile Menu Overlay */}
+      {isMobileMenuOpen && (
+        <div
+          className="fixed inset-0 bg-black/60 backdrop-blur-[5px]  bg-opacity-50 z-40 lg:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
       {/* Mobile Menu Panel */}
       <div
         ref={mobileMenuRef}
-        className={`fixed inset-0 bg-white z-50 transform transition-transform duration-300 ease-in-out lg:hidden ${
+        className={`fixed top-0 right-0 h-full w-full sm:w-80 bg-white z-50 transform transition-transform duration-300 ease-in-out lg:hidden shadow-2xl sm:rounded-l-2xl ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
         <div className="flex justify-between items-center p-4 border-b">
           <a href="/" className="flex items-center gap-2 flex-shrink-0">
-            <img src={logo} alt="Axamine AI Logo" className="h-8 w-auto" />
+            <img
+              src={logo}
+              alt="Axamine AI Logo"
+              className="h-8 w-auto" // Kept small size for menu
+            />
             <span className="text-xl font-bold text-black">Axamine AI</span>
           </a>
           <button
@@ -251,7 +274,7 @@ export default function Header() {
             <X size={28} />
           </button>
         </div>
-        <nav className="p-4 flex flex-col h-[calc(100vh-65px)]">
+        <nav className="p-4 flex flex-col h-[calc(100vh-65px)] overflow-y-auto">
           <NavLinks isMobile={true} />
           {/* Mobile Auth Buttons */}
           <div className="mt-auto pt-6 border-t">
@@ -273,7 +296,7 @@ export default function Header() {
             ) : (
               <button
                 onClick={handleLogin}
-                className="w-full flex items-center justify-center gap-2 mt-4 px-4 py-3 bg-[#155dfc] text-white rounded-md font-semibold hover:bg-opacity-90 transition-colors duration-300"
+                className="w-full flex items-center justify-center gap-2 mb-4  px-4 py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800  text-white rounded-2xl font-semibold hover:bg-opacity-90 transition-colors duration-300"
               >
                 <LogIn size={18} /> Login
               </button>

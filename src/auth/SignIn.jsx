@@ -43,7 +43,8 @@ export default function SignIn() {
       navigate("/");
       console.log("Login successful!");
     } catch (err) {
-      setError(err.message || "Login failed. Please try again.");
+      setError("Login failed. Please try again.");
+      console.log("error: ", err);
     } finally {
       setIsLoading(false);
     }

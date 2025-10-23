@@ -134,12 +134,12 @@ const AxamineChatInterface = () => {
       </div>
       {showForm && (
         <div
-          style={{
-            backgroundColor: "rgba(0, 0, 0, 0.6)", // Semi-transparent black
-            backdropFilter: "blur(5px)", // Blurs the content behind it
-            WebkitBackdropFilter: "blur(5px)", // For Safari support
-          }}
-          className="absolute inset-0 z-50 flex items-center justify-center p-4"
+          // style={{
+          //   backgroundColor: "rgba(0, 0, 0, 0.6)", // Semi-transparent black
+          //   backdropFilter: "blur(5px)", // Blurs the content behind it
+          //   WebkitBackdropFilter: "blur(5px)", // For Safari support
+          // }}
+          className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[5px]"
         >
           <PatientForm
             onFormSubmit={handleFormSubmit}

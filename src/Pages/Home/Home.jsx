@@ -8,12 +8,14 @@ const Home = () => {
   return (
     <>
       <Header />
-      {/* <Hero />
-      <HomeAbout />
-      <Department />
+      <main className="pt-28">
+        <Hero />
+        <HomeAbout />
+        {/*<Department />
       <Services />
-      <Action />
-      <Footer /> */}
+      <Action />*/}
+      </main>
+      {/* <Footer />  */}
     </>
   );
 };

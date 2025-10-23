@@ -26,11 +26,13 @@ export async function signUpWithEmail(email, password) {
 
 // Login
 export function login(email, password) {
+  
   return signInWithEmailAndPassword(auth, email, password);
 }
 
 // Logout
 export function logout() {
+  console.log("user logged out..");
   return signOut(auth);
 }
 
