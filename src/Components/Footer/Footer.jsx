@@ -1,44 +1,60 @@
+import React from "react";
 import FooLinks from "./FooLinks";
-import { motion } from "framer-motion";
+import { MapPin, Mail } from "lucide-react"; // Import Lucide icons
+
 function Footer() {
   return (
-    <footer id="footer" className="footer-16 footer position-relative">
-      <motion.div
-        initial={{ opacity: 0, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: "linear" }}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-      >
-        <div className="footer-main" data-aos="fade-up" data-aos-delay="100">
+    // Main footer container: dark background, light text, padding
+    <footer
+      id="footer"
+      className="bg-gray-900 text-gray-300 relative py-16 md:py-24"
+    >
+      {/* Top section wrapper */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="footer-main">
           <div className="flex flex-wrap -mx-4">
-            <div className="w-full lg:w-5/12 px-4">
+            {/* Left Column: Brand & Contact */}
+            <div className="w-full lg:w-5/12 px-4 mb-12 lg:mb-0">
               <div className="brand-section">
                 <a href="index.html" className="flex items-center mb-4">
-                  <span className="sitename">Axamine ai</span>
+                  <span className="text-3xl font-bold text-white">
+                    Axamine AI
+                  </span>
                 </a>
-                <p className="brand-description">
+                <p className="text-gray-400 leading-relaxed">
                   Axamine AI is an advanced diagnostic system that
                   revolutionizes healthcare by combining artificial intelligence
                   with clinical expertise. It processes complex medical data in
                   real time, enabling faster and more accurate diagnoses while
                   minimizing human error.{" "}
                 </p>
-                <div className="contact-info mt-5">
-                  <div className="contact-item">
-                    <i className="bi bi-geo-alt"></i>
-                    <span>
+                <div className="contact-info mt-6 space-y-3">
+                  <div className="contact-item flex items-start gap-3">
+                    <MapPin
+                      size={18}
+                      className="text-blue-500 mt-1 flex-shrink-0"
+                    />
+                    <span className="text-gray-400">
                       123 Creative Boulevard, Design District, NY 10012
                     </span>
                   </div>
-                  <div className="contact-item"></div>
-                  <div className="contact-item">
-                    <i className="bi bi-envelope"></i>
-                    <span>axamineai@gmail.com</span>
+                  <div className="contact-item flex items-start gap-3">
+                    <Mail
+                      size={18}
+                      className="text-blue-500 mt-1 flex-shrink-0"
+                    />
+                    <a
+                      href="mailto:axamineai@gmail.com"
+                      className="text-gray-400 hover:text-white transition-colors"
+                    >
+                      axamineai@gmail.com
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
 
+            {/* Right Column: Links */}
             <div className="w-full lg:w-7/12 px-4">
               <div className="footer-nav-wrapper">
                 <div className="flex flex-wrap -mx-4">
@@ -68,7 +84,6 @@ function Footer() {
                     href4="#"
                     href5="#"
                   />
-
                   <FooLinks
                     title="Resources"
                     l1="Patient Resources"
@@ -82,7 +97,6 @@ function Footer() {
                     href4="#"
                     href5="#"
                   />
-
                   <FooLinks
                     title="Connect"
                     l1="Request a Demo"
@@ -101,42 +115,51 @@ function Footer() {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 100 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: "linear" }}
-        className="footer-bottom"
-      >
+      {/* Bottom section (Copyright & Legal) */}
+      <div className="footer-bottom border-t border-gray-700 mt-16 pt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div
-            className="bottom-content"
-            data-aos="fade-up"
-            data-aos-delay="300"
-          >
+          <div className="bottom-content">
             <div className="flex flex-wrap items-center -mx-4">
-              <div className="w-full lg:w-1/2 px-4">
-                <div className="copyright">
-                  <p>
-                    © <span className="sitename">axamine ai</span>. All rights
-                    reserved.
+              {/* Copyright */}
+              <div className="w-full lg:w-1/2 px-4 mb-4 lg:mb-0">
+                <div className="copyright text-center lg:text-left">
+                  <p className="text-gray-400">
+                    ©{" "}
+                    <span className="font-semibold text-white">Axamine AI</span>
+                    . All rights reserved.
                   </p>
                 </div>
               </div>
 
+              {/* Legal Links */}
               <div className="w-full lg:w-1/2 px-4">
-                <div className="legal-links">
-                  <a href="#">Privacy Policy</a>
-                  <a href="#">Terms of Service</a>
-                  <a href="#">Cookie Policy</a>
-                  <div className="credits"></div>
+                <div className="legal-links flex justify-center lg:justify-end gap-6">
+                  <a
+                    href="#"
+                    className="text-gray-400 hover:text-white transition-colors"
+                  >
+                    Privacy Policy
+                  </a>
+                  <a
+                    href="#"
+                    className="text-gray-400 hover:text-white transition-colors"
+                  >
+                    Terms of Service
+                  </a>
+                  <a
+                    href="#"
+                    className="text-gray-400 hover:text-white transition-colors"
+                  >
+                    Cookie Policy
+                  </a>
                 </div>
               </div>
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </footer>
   );
 }

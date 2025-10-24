@@ -1,30 +1,7 @@
 import { Calendar, PlayCircle, Star, ShieldCheck, Clock } from "lucide-react";
-import { useState, useEffect } from "react";
 import staff7 from "../../assets/health/staff-7.webp";
-// CountUp Component (simplified version)
-const CountUp = ({ to, duration = 1 }) => {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let startTime;
-    const animateCount = (timestamp) => {
-      if (!startTime) startTime = timestamp;
-      const progress = (timestamp - startTime) / (duration * 1000);
-
-      if (progress < 1) {
-        setCount(Math.floor(to * progress));
-        requestAnimationFrame(animateCount);
-      } else {
-        setCount(to);
-      }
-    };
-
-    requestAnimationFrame(animateCount);
-  }, [to, duration]);
-
-  return <span>{count.toLocaleString()}</span>;
-};
-
+import CountUp from "../../Components/ReactBits/Count/CountUp";
+import SplitText from "../../Components/ReactBits/SplitText/SplitText";
 function Hero() {
   return (
     <section id="hero" className="py-12 md:py-16 lg:py-20 bg-white">
@@ -178,14 +155,46 @@ function Hero() {
 
               {/* Headline */}
               <h1 className="text-4xl xl:text-5xl font-bold text-gray-900 mb-4 leading-tight">
-                Excellence in{" "}
-                <span className="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent">
-                  Healthcare
-                </span>{" "}
-                With <br />
-                AI-Integrated Diagnostic
+                <SplitText
+                  text="Excellence in" // <-- No leading/trailing space
+                  tag="span"
+                  delay={100}
+                  duration={0.6}
+                  ease="power3.out"
+                  splitType="words"
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                  rootMargin="-100px"
+                />{" "}
+                {/* <-- ADD THIS LITERAL SPACE */}
+                <SplitText
+                  text="Healthcare" // <-- No leading/trailing space
+                  tag="span"
+                  delay={300}
+                  duration={0.6}
+                  ease="power3.out"
+                  splitType="words"
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                  rootMargin="-100px"
+                  wordsClass="bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent"
+                />{" "}
+                {/* <-- ADD THIS LITERAL SPACE */}
+                <SplitText
+                  text="With AI-Integrated Diagnostic" // <-- No leading/trailing space
+                  tag="span"
+                  delay={500}
+                  duration={0.6}
+                  ease="power3.out"
+                  splitType="words"
+                  from={{ opacity: 0, y: 40 }}
+                  to={{ opacity: 1, y: 0 }}
+                  threshold={0.1}
+                  rootMargin="-100px"
+                />
               </h1>
-
               {/* Description */}
               <p className="text-lg text-gray-600 mb-8 leading-relaxed">
                 Axamine, an AI-powered diagnostic system, revolutionizes

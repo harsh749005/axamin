@@ -1,8 +1,13 @@
 import React from "react";
-import { Action, Department, Hero, HomeAbout, Services } from "../pageIndex";
+import Hero from "../Hero/Hero";
+import HomeAbout from "../Home About/HomeAbout";
+import Header from "../../Components/Header/Header";
+import Department from "../Department/Department";
+import Services from "../Services/Services";
+import Action from "../Call To Action/Action";
+import Footer from "../../Components/Footer/Footer";
 import "../../main.css";
-import { FooLinks, Footer, Header } from "../../Components/compIndex";
-// import { useAuth } from "../../contexts/useAuth";
+
 const Home = () => {
   // const { currentUser } = useAuth();
   return (
@@ -11,11 +16,11 @@ const Home = () => {
       <main className="pt-28">
         <Hero />
         <HomeAbout />
-        {/*<Department />
-      <Services />
-      <Action />*/}
+        <Department />
+        <Services />
+        <Action />
       </main>
-      {/* <Footer />  */}
+      <Footer />
     </>
   );
 };

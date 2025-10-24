@@ -14,17 +14,44 @@ function FooLinks({
   href5,
 }) {
   return (
-    <div className="w-1/2 lg:w-1/4 px-4">
-      <div className="nav-column">
-        <h6>{title}</h6>
-        <nav className="footer-nav flex flex-col space-y-2">
-          <a href={href1}>{l1}</a>
-          <a href={href2}>{l2}</a>
-          <a href={href3}>{l3}</a>
-          <a href={href4}>{l4}</a>
-          <a href={href5}>{l5}</a>
-        </nav>
-      </div>
+    // Sets the width of the column in the footer grid
+    <div className="w-1/2 lg:w-1/4 px-4 mb-8 lg:mb-0">
+      {/* Link Title */}
+      <h6 className="text-lg font-semibold text-white mb-4">{title}</h6>
+
+      {/* List of Links */}
+      <nav className="flex flex-col space-y-3">
+        <a
+          href={href1}
+          className="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200"
+        >
+          {l1}
+        </a>
+        <a
+          href={href2}
+          className="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200"
+        >
+          {l2}
+        </a>
+        <a
+          href={href3}
+          className="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200"
+        >
+          {l3}
+        </a>
+        <a
+          href={href4}
+          className="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200"
+        >
+          {l4}
+        </a>
+        <a
+          href={href5}
+          className="text-gray-400 hover:text-white hover:translate-x-1 transition-all duration-200"
+        >
+          {l5}
+        </a>
+      </nav>
     </div>
   );
 }
