@@ -233,10 +233,10 @@ export default function App() {
       const result = await signInWithGoogle();
 
       // Check if this is a new user or existing user
-      const isNewUser =
-        result._tokenResponse?.isNewUser ||
-        result.additionalUserInfo?.isNewUser;
-
+      // const isNewUser =
+      //   result._tokenResponse?.isNewUser ||
+      //   result.additionalUserInfo?.isNewUser;
+      const isNewUser = result.email;
       if (!isNewUser) {
         // User already exists - redirect to sign in or dashboard
         setError("This account already exists. Redirecting to sign in...");
@@ -249,13 +249,13 @@ export default function App() {
       // New user - pre-fill form and continue signup
       setFormData((prev) => ({
         ...prev,
-        email: result.user.email,
-        fullName: result.user.displayName || "",
-        phone: result.user.phoneNumber || "",
+        email: result.email ,
+        fullName: result.displayName || "",
+        phone: result.phoneNumber || "",
       }));
 
       setSuccess(
-        `Welcome, ${result.user.displayName}! Let's complete your profile.`
+        `Welcome, ${result.displayName}! Let's complete your profile.`
       );
       setCurrentStep(3); // Skip to organization details
     } catch (error) {
