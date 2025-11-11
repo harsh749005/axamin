@@ -60,6 +60,7 @@ function Hero() {
   };
 
   return (
+    
     <section id="hero" className="py-12 md:py-16 lg:py-20 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Mobile Layout: (Shows on screens < 768px) */}

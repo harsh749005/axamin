@@ -365,6 +365,7 @@ export default function SignupPage() {
 
   const handleGoogleSignUp = () => {
     setIsLoading(true);
+<<<<<<< HEAD
     setTimeout(() => {
       setFormData((prev) => ({
         ...prev,
@@ -373,6 +374,54 @@ export default function SignupPage() {
       }));
       setSuccess("Welcome! Let's complete your profile.");
       setCurrentStep(2);
+=======
+    setError("");
+    setSuccess("");
+    try {
+      const result = await signInWithGoogle();
+
+      // Check if this is a new user or existing user
+      // const isNewUser =
+      //   result._tokenResponse?.isNewUser ||
+      //   result.additionalUserInfo?.isNewUser;
+      const isNewUser = result.email;
+      if (!isNewUser) {
+        // User already exists - redirect to sign in or dashboard
+        setError("This account already exists. Redirecting to sign in...");
+        setTimeout(() => {
+          navigate("/signin"); // or navigate("/dashboard")
+        }, 2000);
+        return;
+      }
+
+      // New user - pre-fill form and continue signup
+      setFormData((prev) => ({
+        ...prev,
+        email: result.email ,
+        fullName: result.displayName || "",
+        phone: result.phoneNumber || "",
+      }));
+
+      setSuccess(
+        `Welcome, ${result.displayName}! Let's complete your profile.`
+      );
+      setCurrentStep(3); // Skip to organization details
+    } catch (error) {
+      // Handle specific Firebase errors
+      if (error.code === "auth/account-exists-with-different-credential") {
+        setError(
+          "An account already exists with this email using a different sign-in method."
+        );
+      } else if (error.code === "auth/popup-closed-by-user") {
+        setError("Sign-up cancelled.");
+      } else {
+        setError(
+          `Google signup failed: ${error.message || "Please try again"}`
+        );
+      }
+      console.error("Google signup error:", error);
+    } finally {
+>>>>>>> 0de096b3b06731678f36db76a64a6b377ceb5dfa
       setIsLoading(false);
     }, 1000);
   };
