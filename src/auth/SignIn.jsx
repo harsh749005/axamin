@@ -1,19 +1,12 @@
-import { useRef, useState } from "react";
-import {
-  Eye,
-  EyeOff,
-  Mail,
-  Lock,
-  Stethoscope,
-  Shield,
-  Clock,
-  Star,
-} from "lucide-react";
+import { useRef, useState, useEffect } from "react"; // Import useEffect
+import { Eye, EyeOff, Mail, Lock, Shield, Clock, Star } from "lucide-react";
 import logo from "../assets/logo.png";
+import Header from "../Components/Header/Header";
 
 import { login, signInWithGoogle } from "../utils/authHelpers";
 import { useNavigate } from "react-router-dom";
-// import { tr } from "motion/react-client";
+import { gsap } from "gsap"; // Import GSAP
+
 const GoogleIcon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -24,6 +17,7 @@ const GoogleIcon = () => (
     <path d="M564 325.8C564 467.3 467.1 568 324 568C186.8 568 76 457.2 76 320C76 182.8 186.8 72 324 72C390.8 72 447 96.5 490.3 136.9L422.8 201.8C334.5 116.6 170.3 180.6 170.3 320C170.3 406.5 239.4 476.6 324 476.6C422.2 476.6 459 406.2 464.8 369.7L324 369.7L324 284.4L560.1 284.4C562.4 297.1 564 309.3 564 325.8z" />
   </svg>
 );
+
 export default function SignIn() {
   const emailRef = useRef();
   const passwordRef = useRef();
@@ -31,6 +25,29 @@ export default function SignIn() {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+
+  // Refs for animations
+  const formSectionRef = useRef(null);
+  const featureSectionRef = useRef(null);
+  const pageLogoRef = useRef(null); // Ref for the logo inside the form
+
+  // Animation useEffect
+  useEffect(() => {
+    // Initial state: hide elements
+    gsap.set([formSectionRef.current, featureSectionRef.current], {
+      autoAlpha: 0,
+      y: 50,
+    });
+    gsap.set(pageLogoRef.current, { autoAlpha: 0, scale: 0.8 });
+
+    const tl = gsap.timeline({
+      defaults: { ease: "power3.out", duration: 0.8 },
+    });
+
+    tl.to(pageLogoRef.current, { autoAlpha: 1, scale: 1, duration: 0.6 })
+      .to(formSectionRef.current, { autoAlpha: 1, y: 0 }, "-=0.4") // Stagger with logo
+      .to(featureSectionRef.current, { autoAlpha: 1, y: 0 }, "-=0.5"); // Stagger with form
+  }, []);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -52,7 +69,6 @@ export default function SignIn() {
 
   async function signUp(e) {
     e.preventDefault();
-    // setIsLoading(true);
     try {
       setError("");
       await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -72,36 +88,33 @@ export default function SignIn() {
       navigate("/");
     } catch (err) {
       setError("Failed to sign in with Google. Please try again.");
-      console.err(err);
+      console.error(err);
     } finally {
       setIsLoading(false);
     }
   }
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 flex items-center justify-center p-4 pt-28 pb-12">
+      {/* The Header component will not animate itself, as per our previous discussion */}
+      <Header variant="logoOnly" />
       {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
+      <div className="absolute inset-0 opacity-5 ">
         <div className="absolute top-20 left-20 w-64 h-64 bg-blue-500 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 right-20 w-96 h-96 bg-blue-400 rounded-full blur-3xl"></div>
       </div>
 
       <div className="relative w-full max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 items-center">
         {/* Left Side - Login Form */}
-        <div className="relative z-10 bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 lg:p-12 border border-white/20">
+        <div
+          ref={formSectionRef} // Add ref for animation
+          className="relative z-10 bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 lg:p-12 border border-white/20"
+        >
           {/* Logo and Header */}
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center border-0 w-16 h-16 bg-transparent  mb-6 ">
-              <img src={logo} alt="logo" className="border-0 " />
-            </div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">
-              Welcome, Axamine AI
-            </h1>
-            {/* <h2 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-blue-700 bg-clip-text text-transparent mb-4">
-              Axamine AI
-            </h2> */}
-            <p className="text-gray-600 text-lg">
+            <h2 className="text-xl font-bold text-gray-900">
               Sign in to access an AI-powered diagnostic platform
-            </p>
+            </h2>
           </div>
 
           {/* Login Form */}
@@ -217,7 +230,10 @@ export default function SignIn() {
         </div>
 
         {/* Right Side - Feature Showcase */}
-        <div className="relative z-10 text-center lg:text-left">
+        <div
+          ref={featureSectionRef} // Add ref for animation
+          className="relative z-10 text-center lg:text-left"
+        >
           <div className="mb-8">
             <h3 className="text-4xl font-bold text-gray-900 mb-4">
               Excellence in <span className="text-blue-600">Healthcare</span>{" "}

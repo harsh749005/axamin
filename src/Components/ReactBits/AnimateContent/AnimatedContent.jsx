@@ -1,0 +1,88 @@
+import {
+  useRef,
+  useEffect,
+  Children,
+  cloneElement,
+  isValidElement,
+} from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const AnimatedContent = ({
+  children,
+  distance = 100,
+  direction = "vertical",
+  reverse = false,
+  duration = 0.8,
+  ease = "power3.out",
+  initialOpacity = 0,
+  animateOpacity = true,
+  scale = 1,
+  threshold = 0.1,
+  delay = 0,
+  onComplete,
+}) => {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const axis = direction === "horizontal" ? "x" : "y";
+    const offset = reverse ? -distance : distance;
+    const startPct = (1 - threshold) * 100;
+
+    gsap.set(el, {
+      [axis]: offset,
+      scale,
+      opacity: animateOpacity ? initialOpacity : 1,
+    });
+
+    // 1. Store the GSAP tween in a variable
+    const tween = gsap.to(el, {
+      [axis]: 0,
+      scale: 1,
+      opacity: 1,
+      duration,
+      ease,
+      delay,
+      onComplete,
+      scrollTrigger: {
+        trigger: el,
+        start: `top ${startPct}%`,
+        toggleActions: "play none none none",
+        // once: true,
+      },
+    });
+
+    // 2. Return a cleanup function that ONLY kills this specific tween
+    return () => {
+      tween.kill(); // This safely kills the tween and its associated ScrollTrigger
+    };
+  }, [
+    distance,
+    direction,
+    reverse,
+    duration,
+    ease,
+    initialOpacity,
+    animateOpacity,
+    scale,
+    threshold,
+    delay,
+    onComplete,
+  ]);
+
+  if (!isValidElement(children) || Children.count(children) > 1) {
+    console.error(
+      "AnimatedContent must have a single valid React element as a child."
+    );
+    return children;
+  }
+
+  return cloneElement(children, { ref });
+};
+
+export default AnimatedContent;

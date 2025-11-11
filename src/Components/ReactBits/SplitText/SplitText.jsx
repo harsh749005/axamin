@@ -9,6 +9,7 @@ gsap.registerPlugin(ScrollTrigger, GSAPSplitText, useGSAP);
 const SplitText = ({
   text,
   className = "",
+  linesClassName = "",
   delay = 100,
   duration = 0.6,
   ease = "power3.out",
@@ -18,11 +19,8 @@ const SplitText = ({
   threshold = 0.1,
   rootMargin = "-100px",
   textAlign = "center",
-  tag = "p",
+  tag = "span",
   onLetterAnimationComplete,
-  linesClass: linesClassProp = "", // <-- ADD THIS
-  wordsClass: wordsClassProp = "", // <-- ADD THIS
-  charsClass: charsClassProp = "", // <-- ADD THIS
 }) => {
   const ref = useRef(null);
   const animationCompletedRef = useRef(false);
@@ -79,9 +77,9 @@ const SplitText = ({
         type: splitType,
         smartWrap: true,
         autoSplit: splitType === "lines",
-        linesClass: `split-line ${linesClassProp}`, // <-- UPDATE THIS
-        wordsClass: `split-word ${wordsClassProp}`, // <-- UPDATE THIS
-        charsClass: `split-char ${charsClassProp}`, // <-- UPDATE THIS
+        linesClass: `split-line ${linesClassName}`,
+        wordsClass: "split-word",
+        charsClass: "split-char",
         reduceWhiteSpace: false,
         onSplit: (self) => {
           assignTargets(self);
@@ -142,18 +140,13 @@ const SplitText = ({
     }
   );
 
-  // Inside SplitText.jsx
-
   const renderTag = () => {
     const style = {
       textAlign,
       wordWrap: "break-word",
       willChange: "transform, opacity",
-      // REMOVE THE 'display' PROPERTY FROM HERE
-      display: tag === "span" ? "inline" : "block", // <-- DELETE THIS LINE
     };
     const classes = `split-parent overflow-hidden inline-block whitespace-normal ${className}`;
-
     switch (tag) {
       case "h1":
         return (
@@ -191,18 +184,13 @@ const SplitText = ({
             {text}
           </h6>
         );
-      // ADD THIS CASE:
-      case "span":
-        return (
-          <span ref={ref} style={style} className={classes}>
-            {text}
-          </span>
-        );
       default:
         return (
-          <p ref={ref} style={style} className={classes}>
+          <span ref={ref} style={style} className={classes}>
+            {" "}
+            {/* <-- Change to <span> */}
             {text}
-          </p>
+          </span>
         );
     }
   };
