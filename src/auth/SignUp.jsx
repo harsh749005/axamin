@@ -363,10 +363,9 @@ export default function SignupPage() {
     }, 1500);
   };
 
-  const handleGoogleSignUp = () => {
+  const handleGoogleSignUp = async () => {
     setIsLoading(true);
-<<<<<<< HEAD
-    setTimeout(() => {
+    setTimeout(async() => {
       setFormData((prev) => ({
         ...prev,
         email: "user@gmail.com",
@@ -374,11 +373,10 @@ export default function SignupPage() {
       }));
       setSuccess("Welcome! Let's complete your profile.");
       setCurrentStep(2);
-=======
     setError("");
     setSuccess("");
     try {
-      const result = await signInWithGoogle();
+      const result = await authenticateWithGoogle();
 
       // Check if this is a new user or existing user
       // const isNewUser =
@@ -421,9 +419,8 @@ export default function SignupPage() {
       }
       console.error("Google signup error:", error);
     } finally {
->>>>>>> 0de096b3b06731678f36db76a64a6b377ceb5dfa
       setIsLoading(false);
-    }, 1000);
+    }},1000);
   };
 
   return (

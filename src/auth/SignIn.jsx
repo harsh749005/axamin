@@ -3,7 +3,7 @@ import { Eye, EyeOff, Mail, Lock, Shield, Clock, Star } from "lucide-react";
 import logo from "../assets/logo.png";
 import Header from "../Components/Header/Header";
 
-import { login, signInWithGoogle } from "../utils/authHelpers";
+import { authenticateWithGoogle} from "../utils/authHelpers";
 import { useNavigate } from "react-router-dom";
 import { gsap } from "gsap"; // Import GSAP
 
@@ -56,7 +56,7 @@ export default function SignIn() {
       setError("");
       // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      await login(emailRef.current.value, passwordRef.current.value);
+      await authenticateWithGoogle(emailRef.current.value, passwordRef.current.value);
       navigate("/");
       console.log("Login successful!");
     } catch (err) {
@@ -84,7 +84,7 @@ export default function SignIn() {
     setIsLoading(true);
     try {
       setError("");
-      await signInWithGoogle();
+      await authenticateWithGoogle();
       navigate("/");
     } catch (err) {
       setError("Failed to sign in with Google. Please try again.");

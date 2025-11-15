@@ -1,7 +1,6 @@
 // src/utils/authHelpers.js
 import {
   createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
   signOut,
   GoogleAuthProvider,
   signInWithPopup,
@@ -19,16 +18,6 @@ export const signup = async (email, password) => {
   });
 };
 
-//Create a new user
-export async function signUpWithEmail(email, password) {
-  return createUserWithEmailAndPassword(auth, email, password);
-}
-
-// Login
-export function login(email, password) {
-  
-  return signInWithEmailAndPassword(auth, email, password);
-}
 
 // Logout
 export function logout() {
@@ -37,7 +26,7 @@ export function logout() {
 }
 
 // Google Sign-in
-export async function signInWithGoogle() {
+export async function authenticateWithGoogle() {
   const provider = new GoogleAuthProvider();
   try {
     const result = await signInWithPopup(auth, provider);
