@@ -1,0 +1,336 @@
+import { useRef, useState, useEffect } from "react"; // Import useEffect
+import { Eye, EyeOff, Mail, Lock, Shield, Clock, Star } from "lucide-react";
+import logo from "../assets/logo.png";
+import Header from "../Components/Header/Header";
+
+import { authenticateWithGoogle} from "../utils/authHelpers";
+import { useNavigate } from "react-router-dom";
+import { gsap } from "gsap"; // Import GSAP
+
+const GoogleIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    height="24"
+    width="24"
+    viewBox="0 0 640 640"
+  >
+    <path d="M564 325.8C564 467.3 467.1 568 324 568C186.8 568 76 457.2 76 320C76 182.8 186.8 72 324 72C390.8 72 447 96.5 490.3 136.9L422.8 201.8C334.5 116.6 170.3 180.6 170.3 320C170.3 406.5 239.4 476.6 324 476.6C422.2 476.6 459 406.2 464.8 369.7L324 369.7L324 284.4L560.1 284.4C562.4 297.1 564 309.3 564 325.8z" />
+  </svg>
+);
+
+export default function SignIn() {
+  const emailRef = useRef();
+  const passwordRef = useRef();
+  const [error, setError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
+
+  // Refs for animations
+  const formSectionRef = useRef(null);
+  const featureSectionRef = useRef(null);
+  const pageLogoRef = useRef(null); // Ref for the logo inside the form
+
+  // Animation useEffect
+  useEffect(() => {
+    // Initial state: hide elements
+    gsap.set([formSectionRef.current, featureSectionRef.current], {
+      autoAlpha: 0,
+      y: 50,
+    });
+    gsap.set(pageLogoRef.current, { autoAlpha: 0, scale: 0.8 });
+
+    const tl = gsap.timeline({
+      defaults: { ease: "power3.out", duration: 0.8 },
+    });
+
+    tl.to(pageLogoRef.current, { autoAlpha: 1, scale: 1, duration: 0.6 })
+      .to(formSectionRef.current, { autoAlpha: 1, y: 0 }, "-=0.4") // Stagger with logo
+      .to(featureSectionRef.current, { autoAlpha: 1, y: 0 }, "-=0.5"); // Stagger with form
+  }, []);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setIsLoading(true);
+    try {
+      setError("");
+      // Simulate API call
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await authenticateWithGoogle(emailRef.current.value, passwordRef.current.value);
+      navigate("/");
+      console.log("Login successful!");
+    } catch (err) {
+      setError("Login failed. Please try again.");
+      console.log("error: ", err);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  async function signUp(e) {
+    e.preventDefault();
+    try {
+      setError("");
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      navigate("/signup");
+    } catch (err) {
+      setError(err.message || "Failed to Load SignUp Page. Please Try again");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    setIsLoading(true);
+    try {
+      setError("");
+      await authenticateWithGoogle();
+      navigate("/");
+    } catch (err) {
+      setError("Failed to sign in with Google. Please try again.");
+      console.error(err);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100 flex items-center justify-center p-4 pt-28 pb-12">
+      {/* The Header component will not animate itself, as per our previous discussion */}
+      <Header variant="logoOnly" />
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-5 ">
+        <div className="absolute top-20 left-20 w-64 h-64 bg-blue-500 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-20 w-96 h-96 bg-blue-400 rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="relative w-full max-w-6xl mx-auto grid lg:grid-cols-2 gap-8 items-center">
+        {/* Left Side - Login Form */}
+        <div
+          ref={formSectionRef} // Add ref for animation
+          className="relative z-10 bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 lg:p-12 border border-white/20"
+        >
+          {/* Logo and Header */}
+          <div className="text-center mb-8">
+            <h2 className="text-xl font-bold text-gray-900">
+              Sign in to access an AI-powered diagnostic platform
+            </h2>
+          </div>
+
+          {/* Login Form */}
+          <div className="space-y-6">
+            {error && (
+              <div className="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg">
+                <div className="text-red-700 text-sm font-medium">{error}</div>
+              </div>
+            )}
+
+            {/* Email Input */}
+            <div className="relative">
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Email Address
+              </label>
+              <div className="relative">
+                <Mail className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input
+                  ref={emailRef}
+                  type="email"
+                  placeholder="doctor@hospital.com"
+                  required
+                  className="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500"
+                />
+              </div>
+            </div>
+
+            {/* Password Input */}
+            <div className="relative">
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <input
+                  ref={passwordRef}
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  required
+                  className="w-full pl-12 pr-12 py-4 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-900 placeholder-gray-500"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-5 h-5" />
+                  ) : (
+                    <Eye className="w-5 h-5" />
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Remember Me & Forgot Password */}
+            <div className="flex items-center justify-between">
+              <label className="flex items-center">
+                <input
+                  type="checkbox"
+                  className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                />
+                <span className="ml-2 text-sm text-gray-600">Remember me</span>
+              </label>
+              <button className="text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors">
+                Forgot password?
+              </button>
+            </div>
+
+            {/* Login Button */}
+            <button
+              onClick={handleSubmit}
+              disabled={isLoading}
+              className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 px-6 rounded-xl font-semibold text-lg hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            >
+              {isLoading ? (
+                <div className="flex items-center justify-center">
+                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-3"></div>
+                  Signing In...
+                </div>
+              ) : (
+                "Sign In to Dashboard"
+              )}
+            </button>
+
+            <div className="relative flex items-center py-2">
+              <div className="flex-grow border-t border-gray-300"></div>
+              <span className="flex-shrink mx-4 text-gray-500 text-sm">OR</span>
+              <div className="flex-grow border-t border-gray-300"></div>
+            </div>
+
+            <button
+              onClick={handleGoogleSignIn}
+              disabled={isLoading}
+              className="w-full flex items-center justify-center bg-white text-gray-700 py-3 px-6 rounded-xl font-semibold text-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transform gap-2 hover:scale-105 transition-all duration-200 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            >
+              <GoogleIcon />
+              Sign In with Google
+            </button>
+            {/* Sign Up Link */}
+            <div className="text-center pt-4 border-t border-gray-200">
+              <p className="text-gray-600">
+                Don't have an account?{" "}
+                <button
+                  className="text-blue-600 hover:text-blue-700 font-semibold transition-colors"
+                  onClick={signUp}
+                >
+                  Sign Up
+                </button>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side - Feature Showcase */}
+        <div
+          ref={featureSectionRef} // Add ref for animation
+          className="relative z-10 text-center lg:text-left"
+        >
+          <div className="mb-8">
+            <h3 className="text-4xl font-bold text-gray-900 mb-4">
+              Excellence in <span className="text-blue-600">Healthcare</span>{" "}
+              With{" "}
+              <span className="text-gray-700">AI-integrated Diagnostic</span>
+            </h3>
+            <p className="text-gray-600 text-lg leading-relaxed">
+              Axamine revolutionizes healthcare by empowering professionals to
+              make precise diagnoses efficiently. Access your AI-powered
+              diagnostic tools and patient data.
+            </p>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-6 mb-8">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-blue-600 mb-1">
+                15,000+
+              </div>
+              <div className="text-gray-600 text-sm font-medium">
+                Patients Served
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-blue-600 mb-1">25+</div>
+              <div className="text-gray-600 text-sm font-medium">
+                Years Experience
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-blue-600 mb-1">50+</div>
+              <div className="text-gray-600 text-sm font-medium">
+                Medical Specialists
+              </div>
+            </div>
+          </div>
+
+          {/* Features */}
+          <div className="space-y-4 mb-8">
+            <div className="flex items-center bg-white/60 backdrop-blur-sm rounded-lg p-4 border border-white/30">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                <Shield className="w-5 h-5 text-blue-600" />
+              </div>
+              <div>
+                <div className="font-semibold text-gray-900">Accredited</div>
+                <div className="text-gray-600 text-sm">
+                  Certified diagnostic platform
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center bg-white/60 backdrop-blur-sm rounded-lg p-4 border border-white/30">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                <Clock className="w-5 h-5 text-blue-600" />
+              </div>
+              <div>
+                <div className="font-semibold text-gray-900">
+                  24/7 Emergency
+                </div>
+                <div className="text-gray-600 text-sm">
+                  Always available when needed
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center bg-white/60 backdrop-blur-sm rounded-lg p-4 border border-white/30">
+              <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                <Star className="w-5 h-5 text-blue-600" />
+              </div>
+              <div>
+                <div className="font-semibold text-gray-900">4.9/5 Rating</div>
+                <div className="text-gray-600 text-sm">
+                  Trusted by healthcare professionals
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Trust Indicators */}
+          <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 border border-white/30">
+            <div className="text-center mb-4">
+              <div className="text-2xl font-bold text-gray-900 mb-2">
+                Trusted by Healthcare Professionals Worldwide
+              </div>
+              <div className="flex justify-center items-center space-x-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className="w-5 h-5 text-yellow-400 fill-current"
+                  />
+                ))}
+                <span className="text-gray-600 ml-2 font-medium">4.9/5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
