@@ -30,8 +30,8 @@ export async function authenticateWithGoogle() {
   const provider = new GoogleAuthProvider();
   try {
     const result = await signInWithPopup(auth, provider);
-    console.log("Google sign-in successfull: ", result.user);
-    return result.user;
+    console.log("Google sign-in successfull: ", result);
+    return result;
   } catch (error) {
     console.error("Error while signing through google-signin: ", error);
   }

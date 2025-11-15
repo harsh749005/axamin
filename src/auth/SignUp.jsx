@@ -382,7 +382,7 @@ export default function SignupPage() {
       // const isNewUser =
       //   result._tokenResponse?.isNewUser ||
       //   result.additionalUserInfo?.isNewUser;
-      const isNewUser = result.email;
+      const isNewUser = result.user.email;
       if (!isNewUser) {
         // User already exists - redirect to sign in or dashboard
         setError("This account already exists. Redirecting to sign in...");
@@ -395,13 +395,13 @@ export default function SignupPage() {
       // New user - pre-fill form and continue signup
       setFormData((prev) => ({
         ...prev,
-        email: result.email ,
-        fullName: result.displayName || "",
-        phone: result.phoneNumber || "",
+        email: result.user.email ,
+        fullName: result.user.displayName || "",
+        phone: result.user.phoneNumber || "",
       }));
 
       setSuccess(
-        `Welcome, ${result.displayName}! Let's complete your profile.`
+        `Welcome, ${result.user.displayName}! Let's complete your profile.`
       );
       setCurrentStep(3); // Skip to organization details
     } catch (error) {
