@@ -17,7 +17,9 @@ import {
   X,
 } from "lucide-react";
 import Header from "../Components/Header/Header";
-
+import { authenticateWithGoogle} from "../utils/authHelpers";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 // Input Component
 const Input = ({ label, icon, error, required, ...props }) => {
   return (
@@ -235,8 +237,9 @@ export default function SignupPage() {
   const [success, setSuccess] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [otpVerified, setOtpVerified] = useState(false);
-
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
+    firebase_uid:"",
     email: "",
     phone: "",
     password: "",
@@ -352,13 +355,29 @@ export default function SignupPage() {
     }, 1000);
   };
 
-  const handleSubmit = () => {
+
+  const handleSubmit =  () => {
     if (!validateStep(currentStep)) return;
 
     setIsLoading(true);
-    setTimeout(() => {
+    // this is for temp once form redirect is completed this line of code will be removed
+    setFormData((prev)=>({
+      ...prev,
+      firebase_uid:"result.user.uid"
+    }));
+    setTimeout(async () => {
+    try{
+      const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL}/doctor`,formData) ;
+      console.log(response);
       setSuccess("Account created successfully!");
-      console.log("Signup complete!", formData);
+      // navigate("/dashboard");
+      navigate("/");
+      setIsLoading(false);
+    }catch(err){
+      setError(err?.response.data.message || "Unable to save doctor profile")
+    }
+      // setSuccess("Account created successfully!");
+      // console.log("Signup complete!", formData);
       setIsLoading(false);
     }, 1500);
   };
@@ -366,22 +385,22 @@ export default function SignupPage() {
   const handleGoogleSignUp = async () => {
     setIsLoading(true);
     setTimeout(async() => {
-      setFormData((prev) => ({
-        ...prev,
-        email: "user@gmail.com",
-        fullName: "John Doe",
-      }));
+      // setFormData((prev) => ({
+      //   ...prev,
+      //   email: "user@gmail.com",
+      //   fullName: "John Doe",
+      // }));
       setSuccess("Welcome! Let's complete your profile.");
       setCurrentStep(2);
     setError("");
     setSuccess("");
     try {
       const result = await authenticateWithGoogle();
+      setFormData((prev)=>({
+        ...prev,
+        firebase_uid:result.user.uid
+      }));
 
-      // Check if this is a new user or existing user
-      // const isNewUser =
-      //   result._tokenResponse?.isNewUser ||
-      //   result.additionalUserInfo?.isNewUser;
       const isNewUser = result.user.email;
       if (!isNewUser) {
         // User already exists - redirect to sign in or dashboard
