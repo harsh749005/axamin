@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { logout } from "../../utils/authHelpers";
+import { useAuth } from "../../contexts/AuthContext";
+import UserProfileDropdown from "../UserProfileDropdown/UserProfileDropdown";
 
 // Icons
 import {
@@ -22,10 +24,10 @@ const content = {
   topBar: {
     email: "axamineai@gmail.com",
     socials: [
-      { icon: <Twitter size={18} />, href: "#" },
-      { icon: <Facebook size={18} />, href: "#" },
-      { icon: <Instagram size={18} />, href: "#" },
-      { icon: <Linkedin size={18} />, href: "#" },
+      // { icon: <Twitter size={18} />, href: "#" },
+      // { icon: <Facebook size={18} />, href: "#" },
+      { icon: <Instagram size={18} />, href: "https://www.instagram.com/axamine.ai?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" },
+      { icon: <Linkedin size={18} />, href: "https://www.linkedin.com/company/axamine-ai/" },
     ],
   },
   logo: {
@@ -50,22 +52,68 @@ const content = {
 // The component now accepts a 'variant' prop
 export default function Header({ variant = "full" }) {
   const navigate = useNavigate();
+  const { currentUser, userProfile } = useAuth();
 
   // --- STATE ---
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [userPhotoUrl, setUserPhotoUrl] = useState(null);
+  const [photoLoadError, setPhotoLoadError] = useState(false);
 
   // --- REFS ---
   const profileRef = useRef(null);
   const mobileMenuRef = useRef(null);
 
+  // Update isLoggedIn based on currentUser and cache photo URL
+  useEffect(() => {
+    if (!currentUser) {
+      setIsLoggedIn(false);
+      setUserPhotoUrl(null);
+      setPhotoLoadError(false);
+      return;
+    }
+
+    setIsLoggedIn(true);
+
+    // Only update photo URL if it has actually changed
+    if (currentUser.photoURL) {
+      // Try to get photo from localStorage first to avoid repeated requests
+      const cachedPhoto = localStorage.getItem(`user_photo_${currentUser.uid}`);
+      
+      if (cachedPhoto && cachedPhoto === currentUser.photoURL) {
+        // Photo already cached and hasn't changed
+        if (import.meta.env.MODE !== "production") {
+          console.log("Using cached photo for user:", currentUser.email);
+        }
+        setUserPhotoUrl(cachedPhoto);
+        setPhotoLoadError(false);
+      } else if (currentUser.photoURL) {
+        // New photo URL, cache it
+        if (import.meta.env.MODE !== "production") {
+          console.log("Caching new photo for user:", currentUser.email, currentUser.photoURL);
+        }
+        setUserPhotoUrl(currentUser.photoURL);
+        setPhotoLoadError(false);
+        localStorage.setItem(`user_photo_${currentUser.uid}`, currentUser.photoURL);
+      }
+    } else {
+      // No photo URL, will show email initial
+      setUserPhotoUrl(null);
+      setPhotoLoadError(false);
+    }
+  }, [currentUser]);
+
   // --- HANDLERS ---
   const handleLogout = async () => {
-    // await logout();
-    setIsLoggedIn(false);
-    setIsProfileOpen(false);
-    // navigate("/signin");
+    try {
+      await logout();
+      setIsLoggedIn(false);
+      setIsProfileOpen(false);
+      navigate("/signin");
+    } catch (error) {
+      console.error("Logout error:", error);
+    }
   };
 
   const handleLogin = () => {
@@ -76,9 +124,29 @@ export default function Header({ variant = "full" }) {
     if (requiresAuth && !isLoggedIn) {
       alert("Please login to access this page.");
     } else {
-      navigate(path);
+      setIsMobileMenuOpen(false);
+      
+      // Handle smooth scroll for About and Contact on home page
+      if (path === "/about") {
+        // Scroll to HomeAbout section
+        const aboutSection = document.getElementById("home-about");
+        if (aboutSection) {
+          aboutSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          navigate(path);
+        }
+      } else if (path === "/contact") {
+        // Scroll to Footer section
+        const footerSection = document.getElementById("footer");
+        if (footerSection) {
+          footerSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          navigate(path);
+        }
+      } else {
+        navigate(path);
+      }
     }
-    setIsMobileMenuOpen(false);
   };
 
   // --- EFFECTS ---
@@ -194,38 +262,48 @@ export default function Header({ variant = "full" }) {
           {/* Auth Section - Only shows on 'full' variant */}
           {variant === "full" && (
             <div className="lg:flex items-center gap-4 hidden">
-              {isLoggedIn ? (
+              {isLoggedIn && currentUser ? (
                 <div className="relative" ref={profileRef}>
                   <button
                     onClick={() => setIsProfileOpen(!isProfileOpen)}
-                    className="w-10 h-10 rounded-full overflow-hidden focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#155dfc]"
+                    className="w-10 h-10 rounded-full overflow-hidden focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#155dfc] bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-semibold"
                   >
-                    <img
-                      src={content.auth.userAvatar}
-                      alt="User Avatar"
-                      className="w-full h-full object-cover"
-                    />
+                    {userPhotoUrl && !photoLoadError ? (
+                      <>
+                        {import.meta.env.MODE !== "production" && console.log("Rendering photo for:", currentUser.email, "URL:", userPhotoUrl)}
+                        <img
+                          src={userPhotoUrl}
+                          alt="User Avatar"
+                          className="w-full h-full object-cover"
+                          onError={() => {
+                            if (import.meta.env.MODE !== "production") {
+                              console.log("Photo failed to load, showing fallback for:", currentUser.email);
+                            }
+                            setPhotoLoadError(true);
+                          }}
+                        />
+                      </>
+                    ) : (
+                      <>
+                        {import.meta.env.MODE !== "production" && console.log("Showing email initial for:", currentUser.email)}
+                        <span className="text-sm font-bold">
+                          {currentUser.email?.[0]?.toUpperCase() || "U"}
+                        </span>
+                      </>
+                    )}
                   </button>
                   {isProfileOpen && (
-                    <div className="absolute right-0 mt-2 w-48 origin-top-right bg-white rounded-md shadow-lg ring-1 ring-black ring-opacity-5 z-20">
-                      <div className="py-1">
-                        {content.auth.profileLinks.map((link) => (
-                          <a
-                            key={link.text}
-                            href={link.href}
-                            className="flex items-center gap-2 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                          >
-                            {link.icon} {link.text}
-                          </a>
-                        ))}
-                        <button
-                          onClick={handleLogout}
-                          className="w-full text-left flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50"
-                        >
-                          <LogOut size={16} /> {content.auth.logoutText}
-                        </button>
-                      </div>
-                    </div>
+                    <UserProfileDropdown
+                      currentUser={currentUser}
+                      userPhotoUrl={userPhotoUrl}
+                      photoLoadError={photoLoadError}
+                      onLogout={handleLogout}
+                      onPhotoUpdate={(newPhotoUrl) => {
+                        setUserPhotoUrl(newPhotoUrl);
+                        setPhotoLoadError(false);
+                      }}
+                      userProfile={userProfile}
+                    />
                   )}
                 </div>
               ) : (
@@ -289,23 +367,43 @@ export default function Header({ variant = "full" }) {
               <NavLinks isMobile={true} />
               {/* Mobile Auth Buttons */}
               <div className="mt-auto pt-6 border-t">
-                {isLoggedIn ? (
+                {isLoggedIn && currentUser ? (
                   <>
-                    {content.auth.profileLinks.map((link) => (
+                    <div className="px-3 py-3 mb-4 bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg border border-blue-200">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="w-10 h-10 rounded-full overflow-hidden bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+                          {userPhotoUrl && !photoLoadError ? (
+                            <img
+                              src={userPhotoUrl}
+                              alt="Profile"
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <span>{currentUser.email?.[0]?.toUpperCase()}</span>
+                          )}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="text-sm font-semibold text-gray-900 truncate">
+                            {currentUser.displayName || "User"}
+                          </div>
+                          <div className="text-xs text-gray-600 truncate">
+                            {currentUser.email}
+                          </div>
+                        </div>
+                      </div>
                       <a
-                        key={link.text}
-                        href={link.href}
-                        className={`${mobileLinkStyle} flex items-center gap-3`}
+                        href="/profile"
+                        className="block text-xs font-semibold text-blue-600 hover:text-blue-700"
                       >
-                        {link.icon} {link.text}
+                        View Profile →
                       </a>
-                    ))}
-                    <a
+                    </div>
+                    <button
                       onClick={handleLogout}
-                      className={`${mobileLinkStyle} flex items-center gap-3 text-red-600 cursor-pointer`}
+                      className={`${mobileLinkStyle} w-full flex items-center gap-3 text-red-600 cursor-pointer`}
                     >
-                      <LogOut size={20} /> {content.auth.logoutText}
-                    </a>
+                      <LogIn size={20} /> Logout
+                    </button>
                   </>
                 ) : (
                   <button

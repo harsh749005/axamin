@@ -1,9 +1,10 @@
 import { useRef, useState, useEffect } from "react"; // Import useEffect
 import { Eye, EyeOff, Mail, Lock, Shield, Clock, Star } from "lucide-react";
-import logo from "../assets/logo.png";
 import Header from "../Components/Header/Header";
 
-import { authenticateWithGoogle} from "../utils/authHelpers";
+import { authenticateWithGoogle } from "../utils/authHelpers";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../utils/firebase";
 import { useNavigate } from "react-router-dom";
 import { gsap } from "gsap"; // Import GSAP
 
@@ -54,14 +55,26 @@ export default function SignIn() {
     setIsLoading(true);
     try {
       setError("");
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      await authenticateWithGoogle(emailRef.current.value, passwordRef.current.value);
+      // Sign in with email/password using Firebase
+      const email = emailRef.current.value;
+      const password = passwordRef.current.value;
+      
+      if (!email || !password) {
+        setError("Please enter both email and password");
+        setIsLoading(false);
+        return;
+      }
+      
+      await signInWithEmailAndPassword(auth, email, password);
       navigate("/");
-      console.log("Login successful!");
+      if (import.meta.env.MODE !== "production") {
+        console.log("Login successful!");
+      }
     } catch (err) {
-      setError("Login failed. Please try again.");
-      console.log("error: ", err);
+      setError(err?.message || "Login failed. Please try again.");
+      if (import.meta.env.MODE !== "production") {
+        console.error("Login error: ", err);
+      }
     } finally {
       setIsLoading(false);
     }

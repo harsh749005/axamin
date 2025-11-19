@@ -13,6 +13,7 @@ const AxamineChatInterface = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth >= 1024);
   const [showForm, setShowForm] = useState(true);
   const [patientData, setPatientData] = useState(null);
+  const [attachedFiles, setAttachedFiles] = useState([]);
 
   useEffect(() => {
     const handleResize = () => {
@@ -77,16 +78,26 @@ const AxamineChatInterface = () => {
     setMessage(suggestionText);
   };
 
+  const handleFilesAttached = (files) => {
+    setAttachedFiles(files);
+  };
+
   const handleSendMessage = async () => {
-    if (!message.trim() || isTyping) return;
+    if ((!message.trim() && attachedFiles.length === 0) || isTyping) return;
     const userMessage = {
       text: message,
       sender: "user",
       timestamp: new Date(),
+      files: attachedFiles.length > 0 ? attachedFiles.map(f => ({
+        name: f.name,
+        type: f.type,
+        size: f.size,
+      })) : [],
     };
-    const userMessageText = message;
+    const userMessageText = message || `[Sent ${attachedFiles.length} file(s)]`;
     setMessages((prev) => [...prev, userMessage]);
     setMessage("");
+    setAttachedFiles([]);
     setIsTyping(true);
     try {
       const aiResponseText = await main(userMessageText);
@@ -129,6 +140,7 @@ const AxamineChatInterface = () => {
             setMessage={setMessage}
             handleSendMessage={handleSendMessage}
             disabled={isTyping}
+            onFilesAttached={handleFilesAttached}
           />
         </div>
       </div>
