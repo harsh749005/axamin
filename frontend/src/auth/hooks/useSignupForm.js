@@ -188,11 +188,17 @@ const useSignupForm = () => {
 
     try {
       const result = await authenticateWithGoogle();
+      const isNewUser = await axios.post("http://localhost:3001/api/create-user", {
+      password:result.user.password,
+      email: result.user.email,
+      name: result.user.displayName,
+      firebase_uid: result.user.uid,
+    });
 
       // Use Firebase additionalUserInfo to detect new users
-      const isNewUser = !!result?.additionalUserInfo?.isNewUser;
-      if (!isNewUser) {
-        setError("This account already exists. Redirecting to sign in...");
+      // const isNewUser = !!result?.additionalUserInfo?.isNewUser;
+      if (isNewUser.data.exists) {
+        setSuccess("This account already exists. Redirecting to sign in...");
         setTimeout(() => {
           navigate("/signin");
         }, 2000);

@@ -32,13 +32,7 @@ export async function authenticateWithGoogle() {
   try {
     const result = await signInWithPopup(auth, provider);
     console.log("Google sign-in successfull: ", result);
-    await axios.post("http://localhost:3001/api/create-user", {
-      // password:result.user.password,
-      email: result.user.email,
-      name: result.user.displayName,
-      firebase_uid: result.user.uid,
-    });
-    // console.log("Response from server: ");
+
     return result;
   } catch (error) {
     console.error("Error while signing through google-signin: ", error);
