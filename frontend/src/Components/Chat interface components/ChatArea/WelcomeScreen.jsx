@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import {
   Menu,
   Plus,
@@ -78,4 +78,4 @@ const WelcomeScreen = ({ onSuggestionClick }) => (
   </div>
 );
 
-export default WelcomeScreen;
+export default memo(WelcomeScreen);

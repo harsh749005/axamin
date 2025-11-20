@@ -27,6 +27,24 @@ const UserProfileDropdown = ({
     localStorage.getItem(`user_profile_${currentUser?.uid}`) || "{}"
   );
 
+  // Get user photo URL - prioritize Firebase photoURL (Google sign-in) over localStorage
+  const getUserPhotoUrl = () => {
+    // First try Firebase photoURL (for Google sign-in)
+    if (currentUser?.photoURL) {
+      return currentUser.photoURL;
+    }
+    // Then try localStorage cached photo
+    if (currentUser?.uid) {
+      const cachedPhoto = localStorage.getItem(`user_photo_${currentUser.uid}`);
+      if (cachedPhoto) {
+        return cachedPhoto;
+      }
+    }
+    return previewUrl;
+  };
+
+  const displayPhotoUrl = getUserPhotoUrl();
+
   const handlePhotoChange = async (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -116,11 +134,14 @@ const UserProfileDropdown = ({
         <div className="flex flex-col items-center -mt-16 mb-4">
           <div className="relative">
             <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-white bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-2xl shadow-lg">
-              {previewUrl && !photoLoadError ? (
+              {displayPhotoUrl && !photoLoadError ? (
                 <img
-                  src={previewUrl}
+                  src={displayPhotoUrl}
                   alt="Profile"
                   className="w-full h-full object-cover"
+                  onError={() => {
+                    setPhotoLoadError(true);
+                  }}
                 />
               ) : (
                 <span>{currentUser?.email?.[0]?.toUpperCase() || "U"}</span>
@@ -230,13 +251,21 @@ const UserProfileDropdown = ({
           </div>
         )}
 
-        {/* Profile Link */}
-        <a
-          href="/profile"
-          className="block w-full text-center px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 rounded-lg transition-colors mb-2"
-        >
-          View Full Profile
-        </a>
+        {/* Profile Links */}
+        <div className="grid grid-cols-2 gap-2 mb-2">
+          <a
+            href="/profile"
+            className="text-center px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+          >
+            View Profile
+          </a>
+          <a
+            href="/settings"
+            className="text-center px-4 py-2 text-sm font-semibold text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+          >
+            Settings
+          </a>
+        </div>
 
         {/* Logout Button */}
         <button

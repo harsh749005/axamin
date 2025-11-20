@@ -76,31 +76,24 @@ export default function Header({ variant = "full" }) {
 
     setIsLoggedIn(true);
 
-    // Only update photo URL if it has actually changed
+    // Use the photoURL directly from Firebase user object for Google sign-in
     if (currentUser.photoURL) {
-      // Try to get photo from localStorage first to avoid repeated requests
+      // For Google sign-in, use the photoURL directly
+      setUserPhotoUrl(currentUser.photoURL);
+      setPhotoLoadError(false);
+      // Cache the Google photo URL
+      localStorage.setItem(`user_photo_${currentUser.uid}`, currentUser.photoURL);
+    } else {
+      // Try to get photo from localStorage for other cases
       const cachedPhoto = localStorage.getItem(`user_photo_${currentUser.uid}`);
-      
-      if (cachedPhoto && cachedPhoto === currentUser.photoURL) {
-        // Photo already cached and hasn't changed
-        if (import.meta.env.MODE !== "production") {
-          console.log("Using cached photo for user:", currentUser.email);
-        }
+      if (cachedPhoto) {
         setUserPhotoUrl(cachedPhoto);
         setPhotoLoadError(false);
-      } else if (currentUser.photoURL) {
-        // New photo URL, cache it
-        if (import.meta.env.MODE !== "production") {
-          console.log("Caching new photo for user:", currentUser.email, currentUser.photoURL);
-        }
-        setUserPhotoUrl(currentUser.photoURL);
+      } else {
+        // No photo URL, will show email initial
+        setUserPhotoUrl(null);
         setPhotoLoadError(false);
-        localStorage.setItem(`user_photo_${currentUser.uid}`, currentUser.photoURL);
       }
-    } else {
-      // No photo URL, will show email initial
-      setUserPhotoUrl(null);
-      setPhotoLoadError(false);
     }
   }, [currentUser]);
 
@@ -267,6 +260,9 @@ export default function Header({ variant = "full" }) {
                   <button
                     onClick={() => setIsProfileOpen(!isProfileOpen)}
                     className="w-10 h-10 rounded-full overflow-hidden focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#155dfc] bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-semibold"
+                    aria-label="User profile menu"
+                    aria-haspopup="true"
+                    aria-expanded={isProfileOpen}
                   >
                     {userPhotoUrl && !photoLoadError ? (
                       <>
@@ -323,6 +319,8 @@ export default function Header({ variant = "full" }) {
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
                 className="p-2 rounded-md text-[#155dfc] hover:bg-gray-100 focus:outline-none mobile-menu-button"
+                aria-label="Open mobile menu"
+                aria-expanded={isMobileMenuOpen}
               >
                 <Menu size={28} />
               </button>
@@ -359,6 +357,7 @@ export default function Header({ variant = "full" }) {
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="p-2 rounded-md text-gray-600 hover:bg-gray-100"
+                aria-label="Close mobile menu"
               >
                 <X size={28} />
               </button>

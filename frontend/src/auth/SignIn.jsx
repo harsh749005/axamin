@@ -133,7 +133,7 @@ export default function SignIn() {
           {/* Login Form */}
           <div className="space-y-6">
             {error && (
-              <div className="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg">
+              <div className="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg" role="alert" aria-live="polite">
                 <div className="text-red-700 text-sm font-medium">{error}</div>
               </div>
             )}
@@ -202,11 +202,12 @@ export default function SignIn() {
               onClick={handleSubmit}
               disabled={isLoading}
               className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-4 px-6 rounded-xl font-semibold text-lg hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              aria-busy={isLoading}
             >
               {isLoading ? (
-                <div className="flex items-center justify-center">
-                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-3"></div>
-                  Signing In...
+                <div className="flex items-center justify-center" role="status">
+                  <div className="animate-spin rounded-full h-5 w-5 border-2 border-white border-t-transparent mr-3" aria-hidden="true"></div>
+                  <span>Signing In...</span>
                 </div>
               ) : (
                 "Sign In to Dashboard"
@@ -223,6 +224,7 @@ export default function SignIn() {
               onClick={handleGoogleSignIn}
               disabled={isLoading}
               className="w-full flex items-center justify-center bg-white text-gray-700 py-3 px-6 rounded-xl font-semibold text-lg border border-gray-300 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transform gap-2 hover:scale-105 transition-all duration-200 shadow-sm hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              aria-busy={isLoading}
             >
               <GoogleIcon />
               Sign In with Google

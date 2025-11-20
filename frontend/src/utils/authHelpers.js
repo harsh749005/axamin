@@ -31,11 +31,17 @@ export async function authenticateWithGoogle() {
   const provider = new GoogleAuthProvider();
   try {
     const result = await signInWithPopup(auth, provider);
-    console.log("Google sign-in successfull: ", result);
-
+    console.log("Google sign-in successful: ", result);
+    
+    // If user has a photoURL from Google, cache it
+    if (result.user?.photoURL) {
+      localStorage.setItem(`user_photo_${result.user.uid}`, result.user.photoURL);
+    }
+    
     return result;
   } catch (error) {
     console.error("Error while signing through google-signin: ", error);
+    throw error; // Re-throw the error so it can be handled by the caller
   }
 }
 

@@ -4,6 +4,8 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import SignIn from "../src/auth/SignIn.jsx";
 import SignUp from "../src/auth/SignUp.jsx";
 import ChatInterface from "./Pages/Chat/ChatInterface.jsx";
+import ProfilePage from "./Pages/Profile/ProfilePage.jsx";
+import SettingsPage from "./Pages/Settings/SettingsPage.jsx";
 import PrivateRoute from "./wrapper/PrivateRoute";
 import Home from "./Pages/Home/Home"; // ← make sure you import Home
 
@@ -18,6 +20,22 @@ function App() {
           element={
             <PrivateRoute>
               <ChatInterface />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <PrivateRoute>
+              <ProfilePage />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <PrivateRoute>
+              <SettingsPage />
             </PrivateRoute>
           }
         />

@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState, memo } from "react";
 import { Send, Plus, X } from "lucide-react";
 
 const ChatInput = ({ message, setMessage, handleSendMessage, disabled, onFilesAttached }) => {
@@ -106,6 +106,7 @@ const ChatInput = ({ message, setMessage, handleSendMessage, disabled, onFilesAt
                         onClick={() => removeFile(preview.id)}
                         className="absolute top-1 right-1 bg-black bg-opacity-50 hover:bg-opacity-70 text-white rounded-full p-1 transition-all"
                         title="Remove file"
+                        aria-label={`Remove file ${preview.name}`}
                       >
                         <X size={16} />
                       </button>
@@ -120,6 +121,7 @@ const ChatInput = ({ message, setMessage, handleSendMessage, disabled, onFilesAt
                         onClick={() => removeFile(preview.id)}
                         className="absolute top-1 right-1 bg-black bg-opacity-50 hover:bg-opacity-70 text-white rounded-full p-1 transition-all"
                         title="Remove file"
+                        aria-label={`Remove file ${preview.name}`}
                       >
                         <X size={16} />
                       </button>
@@ -140,6 +142,7 @@ const ChatInput = ({ message, setMessage, handleSendMessage, disabled, onFilesAt
               disabled={disabled}
               className="p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors flex-shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
               title="Attach file or image"
+              aria-label="Attach file or image"
             >
               <Plus className="w-5 h-5" />
             </button>
@@ -166,6 +169,7 @@ const ChatInput = ({ message, setMessage, handleSendMessage, disabled, onFilesAt
               className="flex-1 bg-transparent text-gray-900 placeholder-gray-500 resize-none focus:outline-none text-sm leading-6 max-h-52"
               rows="1"
               style={{ resize: "none" }}
+              aria-label="Type your message"
             />
 
             {/* Send Button */}
@@ -186,6 +190,7 @@ const ChatInput = ({ message, setMessage, handleSendMessage, disabled, onFilesAt
                   ? "bg-blue-600 text-white rounded hover:bg-blue-700"
                   : "text-gray-400 cursor-not-allowed"
               }`}
+              aria-label="Send message"
             >
               <Send className="w-5 h-5" />
             </button>
@@ -196,4 +201,4 @@ const ChatInput = ({ message, setMessage, handleSendMessage, disabled, onFilesAt
   );
 };
 
-export default ChatInput;
+export default memo(ChatInput);
