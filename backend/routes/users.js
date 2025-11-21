@@ -2,6 +2,7 @@ import express from 'express';
 import sql from '../db/connection.js';
 
 const router = express.Router();
+
 router.post('/create-user', async (req, res) => {
     try {
       const { name, email, firebase_uid,password } = req.body;
