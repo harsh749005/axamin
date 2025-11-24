@@ -28,6 +28,35 @@ router.post('/create-user', async (req, res) => {
     }
   });
 
+router.get('/get-user', async (req, res) => {
+    try {
+      // email will be sent as query param: /api/get-user?email=...
+      const { email } = req.query;
+  
+      if (!email) {
+        return res.status(400).json({ message: 'email is required' });
+      }
+  
+      const existingUser = await sql`
+        SELECT * FROM users WHERE email = ${email} LIMIT 1
+      `;
+  
+      if (!existingUser.length) {
+        // user does NOT exist
+        return res.status(200).json({ exists: false });
+      }
+  
+      // user exists
+      return res.status(200).json({
+        exists: true,
+        user: existingUser[0],
+      });
+    } catch (err) {
+      console.error('Error fetching user:', err);
+      return res.status(500).json({ message: 'Internal server error' });
+    }
+  });
+
 router.post('/doctor',async (req,res)=>{
     try{
         const {firebase_uid,hospital,hospitalAddress,role,fullName,age,termsAccepted, email} = req.body;

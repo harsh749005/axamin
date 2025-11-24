@@ -162,9 +162,9 @@ const useSignupForm = () => {
         console.log("Signup response:", response);
       }
 
-      setSuccess("Account created successfully! Redirecting to sign in...");
+      setSuccess("Account created successfully! Redirecting to Home Page...");
       setTimeout(() => {
-        navigate("/signin");
+        navigate("/");
       }, 1500);
     } catch (err) {
       const errorMessage =

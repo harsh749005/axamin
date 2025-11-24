@@ -7,6 +7,7 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../utils/firebase";
 import { useNavigate } from "react-router-dom";
 import { gsap } from "gsap"; // Import GSAP
+import axios from "axios";
 
 const GoogleIcon = () => (
   <svg
@@ -97,8 +98,23 @@ export default function SignIn() {
     setIsLoading(true);
     try {
       setError("");
-      await authenticateWithGoogle();
-      navigate("/");
+      const result = await authenticateWithGoogle();
+      const { data } = await axios.get("http://localhost:3001/api/get-user", {
+        params: { email: result.user.email },
+      });
+      if (data.exists) {
+        // setError("This account already exists. Redirecting to sign in...");
+        setTimeout(() => {
+          navigate("/");
+        }, 2000);
+        return;
+      } 
+      else {
+        setError(`Account with ${result.user.email} does not exists. Redirecting to sign up...`);
+        setTimeout(() => {
+          navigate("/signup");
+        }, 2000);
+      }
     } catch (err) {
       setError("Failed to sign in with Google. Please try again.");
       console.error(err);
