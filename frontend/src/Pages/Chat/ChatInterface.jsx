@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, memo } from "react";
 import Sidebar from "../../Components/Chat interface components/SideBar/SideBar";
 import ChatHeader from "../../Components/Chat interface components/ChatHeader/ChatHeader";
 import ChatArea from "../../Components/Chat interface components/ChatArea/ChatArea";
@@ -173,4 +173,4 @@ const AxamineChatInterface = () => {
   );
 };
 
-export default AxamineChatInterface;
+export default memo(AxamineChatInterface);

@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
 const ai = new GoogleGenAI({
-  apiKey: "AIzaSyCMYVB05oW0j4-PNUiSbazbdPxKQXvY2Nw",
+  apiKey: import.meta.env.VITE_GOOGLE_GENAI_API_KEY,
 });
 
 async function main(userMessage) {

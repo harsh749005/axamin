@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, memo } from "react";
 import WelcomeScreen from "./WelcomeScreen";
 import MessageBubble from "./MessageBubble";
 import TypingIndicator from "./TypeIndicator";
@@ -10,7 +10,7 @@ const ChatArea = ({ messages, isTyping, onSuggestionClick }) => {
   }, [messages, isTyping]);
 
   return (
-    <div className="flex-1 overflow-y-auto">
+    <div className="flex-1 overflow-y-auto" aria-live="polite" aria-atomic="true">
       {messages.length === 0 ? (
         <WelcomeScreen onSuggestionClick={onSuggestionClick} />
       ) : (
@@ -26,4 +26,4 @@ const ChatArea = ({ messages, isTyping, onSuggestionClick }) => {
   );
 };
 
-export default ChatArea;
+export default memo(ChatArea);

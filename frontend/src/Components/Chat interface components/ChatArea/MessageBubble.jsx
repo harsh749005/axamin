@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import ReactMarkdown from "react-markdown";
 import logo from "../../../assets/logo.png";
 import { useAuth } from "../../../contexts/AuthContext";
@@ -133,4 +133,4 @@ const MessageBubble = ({ msg }) => {
   );
 };
 
-export default MessageBubble;
+export default memo(MessageBubble);
