@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { updateProfile } from "firebase/auth";
-import { auth } from "../../utils/firebase";
 import Header from "../../Components/Header/Header";
 import { User, Mail, Building, MapPin, Stethoscope, Camera, Save, X } from "lucide-react";
 
@@ -190,7 +189,7 @@ const ProfilePage = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
       <Header />
       
-      <div className="pt-20 sm:pt-28 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8">
+      <div className="pt-20 sm:pt-28 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 mt-4">
         <div className="max-w-4xl mx-auto">
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
             {/* Profile Header */}

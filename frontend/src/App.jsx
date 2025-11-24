@@ -8,6 +8,9 @@ import ProfilePage from "./Pages/Profile/ProfilePage.jsx";
 import SettingsPage from "./Pages/Settings/SettingsPage.jsx";
 import PrivateRoute from "./wrapper/PrivateRoute";
 import Home from "./Pages/Home/Home"; // ← make sure you import Home
+import About from "./Pages/About/About";
+import Contact from "./Pages/Contact/Contact";
+import Dashboard from "./Pages/Dashboard/Dashboard";
 
 function App() {
   return (
@@ -15,6 +18,14 @@ function App() {
       <Routes>
         <Route path="/signup" element={<SignUp />} />
         <Route path="/signin" element={<SignIn />} />
+        <Route
+          path="/dashboard"
+          element={
+            <PrivateRoute>
+              <Dashboard />
+            </PrivateRoute>
+          }
+        />
         <Route
           path="/chats"
           element={
@@ -39,6 +50,8 @@ function App() {
             </PrivateRoute>
           }
         />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
         {/* Private route for Home */}
         <Route path="/" element={<Home />} />
       </Routes>

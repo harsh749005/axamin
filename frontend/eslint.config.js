@@ -26,9 +26,10 @@ export default defineConfig([
       "no-unused-vars": [
         "warn",
         {
-          varsIgnorePattern: "^[A-Z_]|^motion$",
+          varsIgnorePattern: "^[A-Z_]|^motion$|^_",
         },
       ],
+      "react-refresh/only-export-components": "off",
     },
   },
 ]);
