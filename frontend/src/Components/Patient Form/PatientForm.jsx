@@ -55,8 +55,8 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
 
   return (
     // Modal card with relative positioning for the close button
-    <div className="relative bg-white p-6 sm:p-8 rounded-xl shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto animate-fadeIn">
-      <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 text-center">
+    <div className="relative bg-white p-4 sm:p-6 rounded-xl shadow-lg w-full max-h-[90vh] overflow-y-auto animate-fadeIn">
+      <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6 text-center">
         Patient Medical Form
       </h2>
       {/* Close Button */}
@@ -68,7 +68,7 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-7 w-7"
+          className="h-6 w-6"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -83,7 +83,7 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
       </button>
 
       <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8 gap-y-4">
+        <div className="grid grid-cols-1 gap-y-4">
           {/* Left Column */}
           <div className="flex flex-col space-y-4">
             <div>
@@ -232,7 +232,7 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
           </div>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-6">
           <button
             type="submit"
             className="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-2xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
