@@ -208,7 +208,19 @@ const useSignupForm = () => {
       // Get ID token for secure backend calls
       const token = await result.user.getIdToken();
       setIdToken(token);
-
+      // console.log("token",firebaseToken)
+      // api to exchange token from backend after exchanging firebaseToken we'll get token that will be used to access bot 
+      // const response = await axios.post(
+      //   "https://gate-server-new.salmonsmoke-2ff84997.centralindia.azurecontainerapps.io/user/exchange-token",
+      //   { firebase_token: firebaseToken },    // <-- put token inside the body
+      //   {
+      //     headers: {
+      //       "Content-Type": "application/json",
+      //     },
+      //   }
+      // );
+      // const { access_token } = response.data;
+      // console.log("i got access_token",access_token)
       // Pre-fill form with Google data
       setFormData((prev) => ({
         ...prev,
