@@ -12,16 +12,16 @@ import {
 
 const Sidebar = ({ isOpen, onToggle, onNewChat }) => {
   const recentChats = [
-    "Symptom Analysis for Patient A",
-    "Lab Results Review - Mr. Smith",
-    "Treatment Plan - Ms. Jones",
-    "Cardiac Assessment - Patient D",
-    "Diagnostic Review - Ms. Wilson",
-    "Follow-up Consultation - Patient B",
-    "Emergency Assessment - Mr. Brown",
-    "Medication Review - Ms. Davis",
-    "Annual Checkup - Patient F",
-    "Radiology Report - Mr. Clark",
+    // "Symptom Analysis for Patient A",
+    // "Lab Results Review - Mr. Smith",
+    // "Treatment Plan - Ms. Jones",
+    // "Cardiac Assessment - Patient D",
+    // "Diagnostic Review - Ms. Wilson",
+    // "Follow-up Consultation - Patient B",
+    // "Emergency Assessment - Mr. Brown",
+    // "Medication Review - Ms. Davis",
+    // "Annual Checkup - Patient F",
+    // "Radiology Report - Mr. Clark",
   ];
 
   return (

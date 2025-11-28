@@ -11,9 +11,13 @@ const AxamineChatInterface = () => {
   const [messages, setMessages] = useState([]);
   const [isTyping, setIsTyping] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth >= 1024);
-  const [showForm, setShowForm] = useState(true);
-  const [patientData, setPatientData] = useState(null);
-  const [attachedFiles, setAttachedFiles] = useState([]);
+  const [patientFormData, setPatientFormData] = useState(null);
+  
+  // Logic for Modal Visibility
+  const [showForm, setShowForm] = useState(true); 
+
+  // --- NEW: State to pass form data to ChatInput ---
+  const [pendingFormAttachment, setPendingFormAttachment] = useState(null);
 
   useEffect(() => {
     const handleResize = () => {
@@ -25,36 +29,46 @@ const AxamineChatInterface = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // --- NEW: useEffect to handle the 'Escape' key press ---
+  // Handle 'Escape' key to close form
   useEffect(() => {
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
-        setShowForm(false); // Close the form
+        setShowForm(false);
       }
     };
-
-    // Add event listener only when the form is visible
     if (showForm) {
       document.addEventListener("keydown", handleKeyDown);
     }
-
-    // Cleanup: Remove event listener when the form is hidden or component unmounts
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [showForm]); // Rerun this effect only when showForm changes
+  }, [showForm]);
 
+
+  // --- UPDATED: Handle Form Submission ---
   const handleFormSubmit = (formData) => {
-    setPatientData(formData);
     setShowForm(false);
     console.log("Patient data received:", formData);
-    // setMessages([
-    //   {
-    //     text: "Thank you. Based on the information provided, how can I help you today?",
-    //     sender: "ai",
-    //     timestamp: new Date(),
-    //   },
-    // ]);
+    setPatientFormData(formData);
+
+    // Instead of adding a message immediately, we create an attachment object
+    // and pass it to ChatInput so the user can see it before sending.
+    const newFormAttachment = {
+        id: Date.now(),
+        type: 'form',
+        name: 'Patient Data', // or formData.name or similar
+        data: formData
+    };
+    
+    setPendingFormAttachment(newFormAttachment);
+  };
+
+  const handleOpenFormRequest = () => {
+    setShowForm(true);
+  };
+
+  const handleClearPendingForm = () => {
+    setPendingFormAttachment(null);
   };
 
   const handleCloseForm = () => {
@@ -78,46 +92,65 @@ const AxamineChatInterface = () => {
     setMessage(suggestionText);
   };
 
+  // Used if you need to track files in parent state (optional depending on ChatInput)
+  const [attachedFiles, setAttachedFiles] = useState([]);
   const handleFilesAttached = (files) => {
     setAttachedFiles(files);
   };
 
-  const handleSendMessage = async () => {
-    if ((!message.trim() && attachedFiles.length === 0) || isTyping) return;
-    const userMessage = {
+  const handleSendMessage = async (filesParam = null) => {
+    const filesToUse = filesParam ?? attachedFiles;
+
+    if ((!message.trim() && (!filesToUse || filesToUse.length === 0)) || isTyping) return;
+
+    const newMessage = {
       text: message,
       sender: "user",
       timestamp: new Date(),
-      files: attachedFiles.length > 0 ? attachedFiles.map(f => ({
-        name: f.name,
-        type: f.type,
-        size: f.size,
-      })) : [],
+      files: filesToUse && filesToUse.length > 0 ? filesToUse : undefined,
     };
-    const userMessageText = message || `[Sent ${attachedFiles.length} file(s)]`;
-    setMessages((prev) => [...prev, userMessage]);
+
+    setMessages((prev) => [...prev, newMessage]);
     setMessage("");
-    setAttachedFiles([]);
+    setAttachedFiles([]); // Clear parent file tracking if used
+
     setIsTyping(true);
     try {
+      const userMessageText = message?.trim() || `[Sent ${filesToUse?.length ?? 0} file(s)]`;
       const aiResponseText = await main(userMessageText);
       const aiResponse = {
         text: aiResponseText,
         sender: "ai",
         timestamp: new Date(),
+        files: [],
       };
       setMessages((prev) => [...prev, aiResponse]);
     } catch (error) {
       console.error("Error getting AI response:", error);
-      const errorResponse = {
-        text: "Sorry, I encountered an error. Please try again.",
-        sender: "ai",
-        timestamp: new Date(),
-      };
-      setMessages((prev) => [...prev, errorResponse]);
+      setMessages((prev) => [
+        ...prev,
+        {
+          text: "Sorry, I encountered an error. Please try again.",
+          sender: "ai",
+          timestamp: new Date(),
+          files: [],
+        },
+      ]);
     } finally {
       setIsTyping(false);
     }
+  };
+
+  const handleRemoveAttachment = (messageIndex, fileIndex) => {
+    setMessages((prevMessages) => {
+      const newMessages = [...prevMessages];
+      const messageToUpdate = { ...newMessages[messageIndex] };
+      const updatedFiles = [...messageToUpdate.files];
+      updatedFiles.splice(fileIndex, 1);
+      messageToUpdate.files = updatedFiles;
+      newMessages[messageIndex] = messageToUpdate;
+      return newMessages;
+    });
   };
 
   return (
@@ -134,20 +167,27 @@ const AxamineChatInterface = () => {
             messages={messages}
             isTyping={isTyping}
             onSuggestionClick={handleSuggestionClick}
+            onRemoveAttachment={handleRemoveAttachment}
           />
+          
+          {/* --- Pass Props to ChatInput --- */}
           <ChatInput
             message={message}
             setMessage={setMessage}
             handleSendMessage={handleSendMessage}
             disabled={isTyping}
             onFilesAttached={handleFilesAttached}
+            
+            // New Form Props
+            onOpenForm={handleOpenFormRequest}
+            formAttachment={pendingFormAttachment}
+            onFormConsumed={handleClearPendingForm}
           />
         </div>
       </div>
+      
       {showForm && (
-        <div
-          className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[5px]"
-        >
+        <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[5px]">
           <div className="w-full max-w-md sm:max-w-2xl max-h-[90vh] overflow-y-auto">
             <PatientForm
               onFormSubmit={handleFormSubmit}
@@ -156,15 +196,10 @@ const AxamineChatInterface = () => {
           </div>
         </div>
       )}
+      
       <style>{`
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .animate-fadeIn { animation: fadeIn 0.3s ease-out; }
-        .prose { color: inherit; }
-        .prose h1, .prose h2, .prose h3 { margin-top: 0.5rem; margin-bottom: 0.5rem; font-weight: 600; }
-        .prose h1 { font-size: 1.25rem; }
-        .prose h2 { font-size: 1.125rem; }
-        .prose h3 { font-size: 1rem; }
-        .prose blockquote { border-left: 3px solid #3b82f6; padding-left: 1rem; margin: 0.5rem 0; font-style: italic; }
       `}</style>
     </div>
   );

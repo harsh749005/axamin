@@ -1,9 +1,8 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState } from "react";
+import ImageUpload from "../ImageUpload/ImageUpload";
 
 const PatientForm = ({ onFormSubmit, onClose }) => {
-  const [selectedFiles, setSelectedFiles] = useState([]);
-  const docFileInputRef = useRef(null);
   const [medicalForm, setMedicalForm] = useState({
     name: "",
     age: "",
@@ -15,48 +14,73 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
     notes: "",
     additional: "",
   });
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleFilesSelected = (files) => {
+    setMedicalForm((prevForm) => ({ ...prevForm, reports: files }));
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+    
+    if (!medicalForm.name.trim()) {
+      newErrors.name = "Name is required";
+    }
+    
+    if (!medicalForm.age) {
+      newErrors.age = "Age is required";
+    } else if (medicalForm.age <= 0 || medicalForm.age > 150) {
+      newErrors.age = "Please enter a valid age";
+    }
+    
+    if (!medicalForm.gender) {
+      newErrors.gender = "Gender is required";
+    }
+    
+    if (!medicalForm.symptoms.trim()) {
+      newErrors.symptoms = "Symptoms are required";
+    }
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setMedicalForm((prevForm) => ({ ...prevForm, [name]: value }));
+    
+    // Clear error when user starts typing
+    if (errors[name]) {
+      setErrors(prev => ({ ...prev, [name]: "" }));
+    }
   };
 
-  const handleFiles = (e) => {
-    const newFiles = Array.from(e.target.files);
-
-    if (newFiles.length > 5 || selectedFiles.length + newFiles.length > 5) {
-      alert("You can only upload a maximum of 5 files.");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    if (!validateForm()) {
       return;
     }
-
-    setSelectedFiles((prevFiles) => {
-      const allFiles = [...prevFiles, ...newFiles];
-      const uniqueFiles = Array.from(
-        new Set(allFiles.map((file) => file.name))
-      ).map((name) => allFiles.find((f) => f.name === name));
-
-      setMedicalForm((prevForm) => ({ ...prevForm, reports: uniqueFiles }));
-      return uniqueFiles;
-    });
-  };
-
-  const removeFile = (indexToRemove) => {
-    const updatedFiles = selectedFiles.filter(
-      (_, index) => index !== indexToRemove
-    );
-    setSelectedFiles(updatedFiles);
-    setMedicalForm((prevForm) => ({ ...prevForm, reports: updatedFiles }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    onFormSubmit(medicalForm);
+    
+    setIsSubmitting(true);
+    
+    try {
+      // Simulate API call delay
+      await new Promise(resolve => setTimeout(resolve, 800));
+      onFormSubmit(medicalForm);
+    } catch (error) {
+      console.error("Form submission error:", error);
+      alert("Failed to submit form. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     // Modal card with relative positioning for the close button
-    <div className="relative bg-white p-6 sm:p-8 rounded-xl shadow-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto animate-fadeIn">
-      <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 text-center">
+    <div className="relative bg-white p-4 sm:p-6 rounded-xl shadow-lg w-full max-h-[90vh] overflow-y-auto animate-fadeIn">
+      <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6 text-center">
         Patient Medical Form
       </h2>
       {/* Close Button */}
@@ -68,7 +92,7 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          className="h-7 w-7"
+          className="h-6 w-6"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -83,7 +107,7 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
       </button>
 
       <form onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8 gap-y-4">
+        <div className="grid grid-cols-1 gap-y-4">
           {/* Left Column */}
           <div className="flex flex-col space-y-4">
             <div>
@@ -93,10 +117,19 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
               <input
                 type="text"
                 name="name"
-                required
+                value={medicalForm.name}
                 onChange={handleChange}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  errors.name ? "border-red-500" : "border-gray-300"
+                }`}
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? "name-error" : undefined}
               />
+              {errors.name && (
+                <p id="name-error" className="mt-1 text-sm text-red-600">
+                  {errors.name}
+                </p>
+              )}
             </div>
             <div>
               <label className="block text-gray-700 text-sm font-semibold mb-2">
@@ -105,10 +138,19 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
               <input
                 type="number"
                 name="age"
-                required
+                value={medicalForm.age}
                 onChange={handleChange}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  errors.age ? "border-red-500" : "border-gray-300"
+                }`}
+                aria-invalid={!!errors.age}
+                aria-describedby={errors.age ? "age-error" : undefined}
               />
+              {errors.age && (
+                <p id="age-error" className="mt-1 text-sm text-red-600">
+                  {errors.age}
+                </p>
+              )}
             </div>
             <div>
               <label className="block text-gray-700 text-sm font-semibold mb-2">
@@ -116,15 +158,24 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
               </label>
               <select
                 name="gender"
+                value={medicalForm.gender}
                 onChange={handleChange}
-                required
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+                className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white ${
+                  errors.gender ? "border-red-500" : "border-gray-300"
+                }`}
+                aria-invalid={!!errors.gender}
+                aria-describedby={errors.gender ? "gender-error" : undefined}
               >
                 <option value="">Select gender</option>
                 <option value="male">Male</option>
                 <option value="female">Female</option>
                 <option value="other">Other</option>
               </select>
+              {errors.gender && (
+                <p id="gender-error" className="mt-1 text-sm text-red-600">
+                  {errors.gender}
+                </p>
+              )}
             </div>
             <div>
               <label className="block text-gray-700 text-sm font-semibold mb-2">
@@ -133,6 +184,7 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
               <input
                 type="number"
                 name="weight"
+                value={medicalForm.weight}
                 step="0.1"
                 onChange={handleChange}
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -145,10 +197,19 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
               <input
                 type="text"
                 name="symptoms"
-                required
+                value={medicalForm.symptoms}
                 onChange={handleChange}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  errors.symptoms ? "border-red-500" : "border-gray-300"
+                }`}
+                aria-invalid={!!errors.symptoms}
+                aria-describedby={errors.symptoms ? "symptoms-error" : undefined}
               />
+              {errors.symptoms && (
+                <p id="symptoms-error" className="mt-1 text-sm text-red-600">
+                  {errors.symptoms}
+                </p>
+              )}
             </div>
           </div>
 
@@ -158,43 +219,16 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
               <label className="block text-gray-700 text-sm font-semibold mb-2">
                 Medical Reports (max 5)
               </label>
-              <input
-                type="file"
-                id="fileUpload"
-                name="reports"
-                ref={docFileInputRef}
-                onChange={handleFiles}
-                multiple
-                accept=".pdf,.jpg,.png,.docx"
-                className="hidden"
+              <ImageUpload
+                onFilesSelected={handleFilesSelected}
+                maxFiles={5}
+                maxSize={10 * 1024 * 1024} // 10MB
+                allowedTypes={["image/jpeg", "image/png", "application/pdf"]}
+                allowedExtensions={[".jpg", ".jpeg", ".png", ".pdf"]}
               />
-              <label
-                htmlFor="fileUpload"
-                className="w-full text-center inline-block bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-md cursor-pointer hover:bg-gray-300 transition-colors"
-              >
-                Choose Files
-              </label>
-              <ul className="mt-3 space-y-2">
-                {selectedFiles.length === 0 ? (
-                  <li className="text-sm text-gray-500">No file chosen</li>
-                ) : (
-                  selectedFiles.map((file, index) => (
-                    <li
-                      key={index}
-                      className="flex justify-between items-center bg-gray-100 p-2 rounded-md text-sm text-gray-800"
-                    >
-                      <span className="truncate pr-2">{file.name}</span>
-                      <button
-                        type="button"
-                        className="flex-shrink-0 ml-2 bg-red-600 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center hover:bg-red-900 text-xs transition-colors"
-                        onClick={() => removeFile(index)}
-                      >
-                        x
-                      </button>
-                    </li>
-                  ))
-                )}
-              </ul>
+              <p className="mt-2 text-xs text-gray-500">
+                Supported formats: JPG, PNG, PDF (Max 10MB each, 5 files max)
+              </p>
             </div>
             <div>
               <label className="block text-gray-700 text-sm font-semibold mb-2">
@@ -202,6 +236,7 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
               </label>
               <textarea
                 name="history"
+                value={medicalForm.history}
                 onChange={handleChange}
                 rows="2"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -213,6 +248,7 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
               </label>
               <textarea
                 name="notes"
+                value={medicalForm.notes}
                 onChange={handleChange}
                 rows="2"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -224,6 +260,7 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
               </label>
               <textarea
                 name="additional"
+                value={medicalForm.additional}
                 onChange={handleChange}
                 rows="2"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -232,12 +269,23 @@ const PatientForm = ({ onFormSubmit, onClose }) => {
           </div>
         </div>
 
-        <div className="mt-8">
+        <div className="mt-6">
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-2xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
+            disabled={isSubmitting}
+            className="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-2xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center"
           >
-            Submit
+            {isSubmitting ? (
+              <>
+                <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Submitting...
+              </>
+            ) : (
+              "Submit"
+            )}
           </button>
         </div>
       </form>

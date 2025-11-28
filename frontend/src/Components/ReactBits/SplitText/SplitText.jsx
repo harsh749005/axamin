@@ -44,8 +44,8 @@ const SplitText = ({
       if (el._rbsplitInstance) {
         try {
           el._rbsplitInstance.revert();
-        } catch (_) {
-          /* ignore */
+        } catch {
+          // Ignore revert errors
         }
         el._rbsplitInstance = null;
       }
@@ -116,8 +116,8 @@ const SplitText = ({
         });
         try {
           splitInstance.revert();
-        } catch (_) {
-          /* ignore */
+        } catch {
+          // Ignore revert errors
         }
         el._rbsplitInstance = null;
       };

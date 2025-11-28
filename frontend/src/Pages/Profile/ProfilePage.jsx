@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { updateProfile } from "firebase/auth";
-import { auth } from "../../utils/firebase";
 import Header from "../../Components/Header/Header";
 import { User, Mail, Building, MapPin, Stethoscope, Camera, Save, X } from "lucide-react";
 
@@ -190,14 +189,14 @@ const ProfilePage = () => {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-blue-100">
       <Header />
       
-      <div className="pt-28 pb-12 px-4 sm:px-6 lg:px-8">
+      <div className="pt-20 sm:pt-28 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 mt-4">
         <div className="max-w-4xl mx-auto">
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
             {/* Profile Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-blue-700 h-32 relative">
-              <div className="absolute -bottom-16 left-8">
+            <div className="bg-gradient-to-r from-blue-600 to-blue-700 h-24 sm:h-32 relative">
+              <div className="absolute -bottom-12 left-4 sm:left-8">
                 <div className="relative">
-                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-white bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-4xl shadow-lg">
+                  <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-white bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-white font-bold text-2xl sm:text-4xl shadow-lg">
                     {previewUrl && !photoLoadError ? (
                       <img
                         src={previewUrl}
@@ -214,10 +213,11 @@ const ProfilePage = () => {
                     <button
                       onClick={triggerFileInput}
                       disabled={isUploading}
-                      className="absolute bottom-2 right-2 bg-blue-600 hover:bg-blue-700 text-white rounded-full p-2 shadow-lg disabled:opacity-50"
+                      className="absolute bottom-1 sm:bottom-2 right-1 sm:right-2 bg-blue-600 hover:bg-blue-700 text-white rounded-full p-1.5 sm:p-2 shadow-lg disabled:opacity-50"
                       title="Change photo"
                     >
-                      <Camera size={16} />
+                      <Camera size={14} className="sm:block hidden" />
+                      <Camera size={12} className="sm:hidden block" />
                     </button>
                   )}
                   
@@ -234,39 +234,45 @@ const ProfilePage = () => {
             </div>
             
             {/* Profile Content */}
-            <div className="pt-20 px-8 pb-8">
-              <div className="flex justify-between items-start mb-6">
+            <div className="pt-16 sm:pt-20 px-4 sm:px-8 pb-6 sm:pb-8">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
                 <div>
-                  <h1 className="text-2xl font-bold text-gray-900">
+                  <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
                     {formData.fullName || "User Profile"}
                   </h1>
-                  <p className="text-gray-600">{formData.email}</p>
+                  <p className="text-gray-600 text-sm sm:text-base">{formData.email}</p>
                 </div>
                 
                 <div className="flex gap-2">
                   {!isEditing ? (
                     <button
                       onClick={() => setIsEditing(true)}
-                      className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                      className="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
                     >
-                      <User size={16} />
-                      Edit Profile
+                      <User size={14} className="sm:block hidden" />
+                      <User size={12} className="sm:hidden block" />
+                      <span className="hidden sm:block">Edit Profile</span>
+                      <span className="sm:hidden">Edit</span>
                     </button>
                   ) : (
                     <div className="flex gap-2">
                       <button
                         onClick={handleSave}
-                        className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+                        className="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors text-sm"
                       >
-                        <Save size={16} />
-                        Save
+                        <Save size={14} className="sm:block hidden" />
+                        <Save size={12} className="sm:hidden block" />
+                        <span className="hidden sm:block">Save</span>
+                        <span className="sm:hidden">Save</span>
                       </button>
                       <button
                         onClick={handleCancel}
-                        className="flex items-center gap-2 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
+                        className="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors text-sm"
                       >
-                        <X size={16} />
-                        Cancel
+                        <X size={14} className="sm:block hidden" />
+                        <X size={12} className="sm:hidden block" />
+                        <span className="hidden sm:block">Cancel</span>
+                        <span className="sm:hidden">Cancel</span>
                       </button>
                     </div>
                   )}
@@ -293,9 +299,9 @@ const ProfilePage = () => {
               )}
               
               {/* Profile Information */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 gap-4 sm:gap-6">
                 {/* Personal Information */}
-                <div className="bg-gray-50 rounded-xl p-6">
+                <div className="bg-gray-50 rounded-xl p-4 sm:p-6">
                   <h2 className="text-lg font-semibold text-gray-900 mb-4">Personal Information</h2>
                   
                   <div className="space-y-4">
@@ -318,14 +324,14 @@ const ProfilePage = () => {
                       <label className="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
                       <div className="flex items-center gap-2">
                         <Mail className="text-gray-500" size={16} />
-                        <p className="text-gray-900">{formData.email}</p>
+                        <p className="text-gray-900 text-sm">{formData.email}</p>
                       </div>
                     </div>
                   </div>
                 </div>
                 
                 {/* Professional Information */}
-                <div className="bg-gray-50 rounded-xl p-6">
+                <div className="bg-gray-50 rounded-xl p-4 sm:p-6">
                   <h2 className="text-lg font-semibold text-gray-900 mb-4">Professional Information</h2>
                   
                   <div className="space-y-4">
@@ -342,7 +348,7 @@ const ProfilePage = () => {
                       ) : (
                         <div className="flex items-center gap-2">
                           <Building className="text-gray-500" size={16} />
-                          <p className="text-gray-900">{formData.hospital || "Not provided"}</p>
+                          <p className="text-gray-900 text-sm">{formData.hospital || "Not provided"}</p>
                         </div>
                       )}
                     </div>
@@ -360,7 +366,7 @@ const ProfilePage = () => {
                       ) : (
                         <div className="flex items-center gap-2">
                           <Stethoscope className="text-gray-500" size={16} />
-                          <p className="text-gray-900">{formData.role || "Not provided"}</p>
+                          <p className="text-gray-900 text-sm">{formData.role || "Not provided"}</p>
                         </div>
                       )}
                     </div>
@@ -378,7 +384,7 @@ const ProfilePage = () => {
                       ) : (
                         <div className="flex items-start gap-2">
                           <MapPin className="text-gray-500 mt-0.5" size={16} />
-                          <p className="text-gray-900">{formData.hospitalAddress || "Not provided"}</p>
+                          <p className="text-gray-900 text-sm">{formData.hospitalAddress || "Not provided"}</p>
                         </div>
                       )}
                     </div>

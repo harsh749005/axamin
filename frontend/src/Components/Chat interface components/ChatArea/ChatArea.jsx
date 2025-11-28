@@ -2,7 +2,9 @@ import React, { useRef, useEffect, memo } from "react";
 import WelcomeScreen from "./WelcomeScreen";
 import MessageBubble from "./MessageBubble";
 import TypingIndicator from "./TypeIndicator";
-const ChatArea = ({ messages, isTyping, onSuggestionClick }) => {
+import AttachmentPreview from "./AttachmentPreview";
+
+const ChatArea = ({ messages, isTyping, onSuggestionClick, onRemoveAttachment }) => {
   const messageEndRef = useRef(null);
 
   useEffect(() => {
@@ -16,7 +18,19 @@ const ChatArea = ({ messages, isTyping, onSuggestionClick }) => {
       ) : (
         <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
           {messages.map((msg, index) => (
-            <MessageBubble key={index} msg={msg} />
+            <div key={index}>
+              {msg.sender === "user" && msg.files && msg.files.length > 0 && (
+                <div className="flex mb-3">
+                  <div className="ml-13">
+                    <AttachmentPreview
+                      attachments={msg.files}
+                      // onRemove={(fileIndex) => onRemoveAttachment(index, fileIndex)}
+                    />
+                  </div>
+                </div>
+              )}
+              <MessageBubble msg={msg} />
+            </div>
           ))}
           {isTyping && <TypingIndicator />}
           <div ref={messageEndRef} />

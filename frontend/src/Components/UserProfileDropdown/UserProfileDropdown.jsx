@@ -124,7 +124,7 @@ const UserProfileDropdown = ({
   };
 
   return (
-    <div className="absolute right-0 mt-2 w-80 origin-top-right bg-white rounded-xl shadow-2xl ring-1 ring-black ring-opacity-5 z-20 overflow-hidden">
+    <div className="absolute right-0 mt-2 w-80 origin-top-right bg-white rounded-xl shadow-2xl z-20 overflow-hidden">
       {/* Profile Header Background */}
       <div className="h-20 bg-gradient-to-r from-blue-400 to-blue-600" />
 
@@ -140,7 +140,9 @@ const UserProfileDropdown = ({
                   alt="Profile"
                   className="w-full h-full object-cover"
                   onError={() => {
-                    setPhotoLoadError(true);
+                    if (onPhotoUpdate) {
+                      onPhotoUpdate(null);
+                    }
                   }}
                 />
               ) : (

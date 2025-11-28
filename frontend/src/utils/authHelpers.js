@@ -9,7 +9,6 @@ import {
   sendEmailVerification,
 } from "firebase/auth";
 import { auth } from "../utils/firebase";
-import axios from "axios";
 // Email/password signup
 export const signup = async (email, password) => {
   return createUserWithEmailAndPassword(auth, email, password).then((cred) => {

@@ -110,23 +110,9 @@ const MessageBubble = ({ msg }) => {
             </ReactMarkdown>
           </div>
         ) : (
-          <>
-            <p className="text-sm leading-relaxed whitespace-pre-wrap">
-              {msg.text}
-            </p>
-            {msg.files && msg.files.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {msg.files.map((file, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2 px-3 py-1 bg-blue-100 rounded-full text-xs text-blue-700"
-                  >
-                    <span>📎 {file.name}</span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </>
+          <p className="text-sm leading-relaxed whitespace-pre-wrap">
+            {msg.text}
+          </p>
         )}
       </div>
     </div>
@@ -134,3 +120,4 @@ const MessageBubble = ({ msg }) => {
 };
 
 export default memo(MessageBubble);
+

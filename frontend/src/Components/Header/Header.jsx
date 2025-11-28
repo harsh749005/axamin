@@ -207,7 +207,7 @@ export default function Header({ variant = "full" }) {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
             <div className="flex items-center text-sm gap-2">
               <Mail size={16} />
-              <a href={`mailto:${content.topBar.email}`}>
+              <a href={`mailto:${content.topBar.email}`} className="truncate">
                 {content.topBar.email}
               </a>
             </div>
@@ -217,6 +217,8 @@ export default function Header({ variant = "full" }) {
                   key={index}
                   href={social.href}
                   className="hover:opacity-80 transition-opacity"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   {social.icon}
                 </a>
@@ -229,7 +231,7 @@ export default function Header({ variant = "full" }) {
       {/* Main Navigation */}
       <div className="bg-white">
         <div
-          className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center h-20 ${
+          className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center h-16 sm:h-20 ${
             variant === "full" ? "justify-between" : "justify-center"
           }`}
         >
@@ -240,8 +242,11 @@ export default function Header({ variant = "full" }) {
               alt={content.logo.alt}
               className="h-8 sm:h-9 w-auto"
             />
-            <span className="text-xl sm:text-2xl font-bold text-black">
+            <span className="text-xl sm:text-2xl font-bold text-black hidden sm:block">
               {content.logo.text}
+            </span>
+            <span className="text-lg font-bold text-black block sm:hidden">
+              Axamine
             </span>
           </a>
 
@@ -305,7 +310,7 @@ export default function Header({ variant = "full" }) {
               ) : (
                 <button
                   onClick={handleLogin}
-                  className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-md font-semibold hover:bg-opacity-90 transition-colors duration-300"
+                  className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white rounded-md font-semibold hover:bg-opacity-90 transition-colors duration-300 text-sm sm:text-base"
                 >
                   <LogIn size={16} /> {content.auth.loginText}
                 </button>
@@ -322,7 +327,7 @@ export default function Header({ variant = "full" }) {
                 aria-label="Open mobile menu"
                 aria-expanded={isMobileMenuOpen}
               >
-                <Menu size={28} />
+                <Menu size={24} />
               </button>
             </div>
           )}
@@ -359,7 +364,7 @@ export default function Header({ variant = "full" }) {
                 className="p-2 rounded-md text-gray-600 hover:bg-gray-100"
                 aria-label="Close mobile menu"
               >
-                <X size={28} />
+                <X size={24} />
               </button>
             </div>
             <nav className="p-4 flex flex-col h-[calc(100vh-65px)] overflow-y-auto">
