@@ -5,19 +5,61 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   sendPasswordResetEmail,
-  
+  signInWithEmailAndPassword,
   sendEmailVerification,
 } from "firebase/auth";
 import { auth } from "../utils/firebase";
 // Email/password signup
 export const signup = async (email, password) => {
-  return createUserWithEmailAndPassword(auth, email, password).then((cred) => {
-    // optional email verification
-    sendEmailVerification(cred.user).catch(() => {});
+  try {
+    // Try creating a new account
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
     return cred;
-  });
-};
 
+  } catch (err) {
+    // Log raw error for developers
+    if (import.meta.env.MODE !== "production") {
+      console.error("🔥 Firebase signup error:", err);
+    }
+
+    // Email already exists → try logging in
+    if (err.code === "auth/email-already-in-use") {
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        return cred;
+      } catch (loginErr) {
+
+        // Log raw error for dev debugging
+        if (import.meta.env.MODE !== "production") {
+          console.error("🔥 Firebase login error:", loginErr);
+        }
+
+        if (loginErr.code === "auth/wrong-password") {
+          throw new Error("Incorrect password. Please try again.");
+        }
+
+        // Generic fallback
+        throw new Error("Unable to login to your account. Please try again.");
+      }
+    }
+
+    // Common errors
+    if (err.code === "auth/weak-password") {
+      throw new Error("Your password is too weak. Try using a stronger password.");
+    }
+
+    if (err.code === "auth/invalid-email") {
+      throw new Error("Please enter a valid email address.");
+    }
+
+    if (err.code === "auth/operation-not-allowed") {
+      throw new Error("Email signup is disabled. Please contact support.");
+    }
+
+    // Generic fallback
+    throw new Error("Something went wrong. Please try again.");
+  }
+};
 
 // Logout
 export function logout() {
