@@ -10,11 +10,11 @@ const response = await axios.post(
       },
     }
         );
-        console.log("i got response",response)
+        // console.log("i got response",response)
         const { access_token:token } = response.data;
         // also store it in local storage
         // localStorage.setItem("token",  token );
-        console.log("i got token",token)
+        // console.log("i got token",token)
         return token;
     } catch (error) {
         console.error("Error getting access token:", error);
