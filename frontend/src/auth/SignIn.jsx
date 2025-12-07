@@ -68,7 +68,10 @@ export default function SignIn() {
         return;
       }
       
-      await signInWithEmailAndPassword(auth, email, password);
+      const result = await signInWithEmailAndPassword(auth, email, password);
+      const firebaseToken = await result.user.getIdToken();
+      const token =  await getAccessToken(firebaseToken);
+      localStorage.setItem("token", token);
       navigate("/");
       if (import.meta.env.MODE !== "production") {
         console.log("Login successful!");
@@ -102,11 +105,11 @@ export default function SignIn() {
       setError("");
       const result = await authenticateWithGoogle();
       const firebaseToken = await result.user.getIdToken();
-      console.log("i got firebaseToken",firebaseToken)
+      // console.log("i got firebaseToken",firebaseToken)
       const token =  await getAccessToken(firebaseToken);
-      console.log("i got token",token)
+      // console.log("i got token",token)
       localStorage.setItem("token", token);
-      const API_BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:3001" : import.meta.env.BACKEND_URL;
+      const API_BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:3001" : import.meta.env.VITE_BACKEND_URL;
       const { data } = await axios.get(`${API_BASE_URL}/api/get-user?email=${result.user.email}`);
       if (data.exists) {
         // setError("This account already exists. Redirecting to sign in...");

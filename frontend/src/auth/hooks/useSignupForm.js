@@ -126,12 +126,15 @@ const useSignupForm = () => {
           const cred = await signup(formData.email, formData.password);
           uid = cred.user.uid;
           tokenToUse = await cred.user.getIdToken();
+          const token =  await getAccessToken(tokenToUse);
+          // console.log("i got token",token)
+          localStorage.setItem("token", token);
           setIdToken(tokenToUse);
           // store uid locally in formData for consistency
           setFormData((prev) => ({ ...prev, firebase_uid: uid }));
 
           // Create basic user record on backend (name may be available at this point)
-          const rawBaseForCreate = import.meta.env.VITE_API_BASE_URL || (import.meta.env.MODE === 'development' ? 'http://localhost:3001' : '');
+          const rawBaseForCreate = import.meta.env.MODE === 'development' ? 'http://localhost:3001' : import.meta.env.VITE_BACKEND_URL;
           const baseForCreate = rawBaseForCreate.replace(/\/$/, "");
           const createUserEndpoint = baseForCreate.endsWith("/api") ? `${baseForCreate}/create-user` : `${baseForCreate}/api/create-user`;
           const nameForUser = formData.fullName || formData.email;
@@ -155,7 +158,7 @@ const useSignupForm = () => {
       // Build API endpoint robustly: handle whether VITE_API_BASE_URL includes '/api'
       const rawBase =  import.meta.env.MODE === 'development' 
       ? 'http://localhost:3001'
-      : import.meta.env.BACKEND_URL;
+      : import.meta.env.VITE_BACKEND_URL;
 
       const base = rawBase.replace(/\/$/, "");
       const hasApi = base.endsWith("/api");
@@ -207,7 +210,7 @@ const useSignupForm = () => {
       };
       const rawBase =  import.meta.env.MODE === 'development' 
       ? 'http://localhost:3001'
-      : import.meta.env.BACKEND_URL;
+      : import.meta.env.VITE_BACKEND_URL;
 
       const isNewUser = await axios.post(`${rawBase}/api/create-user`, createUserPayload);
         // console.log("i got isNewUser",isNewUser)

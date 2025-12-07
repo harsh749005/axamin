@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
           const baseUrl =
             import.meta.env.MODE === "development"
               ? "http://localhost:3001"
-              : import.meta.env.BACKEND_URL;
+              : import.meta.env.VITE_BACKEND_URL;
 
           const endpoint = baseUrl.endsWith("/api")
             ? `${baseUrl}/doctor/${user.uid}`
