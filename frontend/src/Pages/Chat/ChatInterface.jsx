@@ -15,6 +15,7 @@ const AxamineChatInterface = () => {
   
   // Logic for Modal Visibility
   const [showForm, setShowForm] = useState(true); 
+  
 
   // --- NEW: State to pass form data to ChatInput ---
   const [pendingFormAttachment, setPendingFormAttachment] = useState(null);
