@@ -6,6 +6,7 @@ import { authenticateWithGoogle } from "../utils/authHelpers";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../utils/firebase";
 import { useNavigate } from "react-router-dom";
+
 import { gsap } from "gsap"; // Import GSAP
 import axios from "axios";
 import { getAccessToken } from "../utils/getAccessToken";
