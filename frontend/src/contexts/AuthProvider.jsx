@@ -18,11 +18,13 @@ export const AuthProvider = ({ children }) => {
       if (user) {
         try {
           // Fetch user's doctor profile data from backend
-          const baseUrl = import.meta.env.VITE_API_BASE_URL || 
-            (import.meta.env.MODE === 'development' ? 'http://localhost:3001' : '');
-          const endpoint = baseUrl.endsWith("/api") 
-            ? `${baseUrl}/doctor/${user.uid}` 
-            : `${baseUrl}/api/doctor/${user.uid}`;
+          const baseUrl = import.meta.env.MODE === 'development' 
+          ? 'http://localhost:3001' 
+          : import.meta.env.BACKEND_URL;
+        
+        const endpoint = baseUrl.endsWith("api") 
+          ? `${baseUrl}/doctor/${user.uid}` 
+          : `${baseUrl}/api/doctor/${user.uid}`;
           
           const token = await user.getIdToken();
           const response = await fetch(endpoint, {

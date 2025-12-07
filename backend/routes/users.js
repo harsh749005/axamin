@@ -77,6 +77,35 @@ router.post('/doctor',async (req,res)=>{
     
 })
 
+router.get('/doctor/:firebase_uid', async (req, res) => {
+  try {
+    const { firebase_uid } = req.params;
+
+    // Check if firebase_uid is provided
+    if (!firebase_uid) {
+      return res.status(400).json({ message: 'firebase_uid is required' });
+    }
+
+    // Query the database
+    const doctorData = await sql`
+      SELECT * FROM doctor_data WHERE firebase_uid = ${firebase_uid} LIMIT 1
+    `;
+
+    // Check if doctor was found
+    if (!doctorData || doctorData.length === 0) {
+      return res.status(404).json({ message: 'Doctor data not found' });
+    }
+
+    // Return the doctor data
+    return res.status(200).json({ 
+      message: 'Doctor data retrieved successfully',
+      doctor: doctorData[0] 
+    });
+  } catch (err) {
+    console.error('Error fetching doctor data:', err);
+    return res.status(500).json({ message: 'Internal server error' });
+  }
+});
 
 
 export default router;

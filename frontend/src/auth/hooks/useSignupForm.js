@@ -153,10 +153,13 @@ const useSignupForm = () => {
       if (tokenToUse) headers.Authorization = `Bearer ${tokenToUse}`;
 
       // Build API endpoint robustly: handle whether VITE_API_BASE_URL includes '/api'
-      const rawBase = import.meta.env.VITE_API_BASE_URL || (import.meta.env.MODE === 'development' ? 'http://localhost:3001' : "https://testing-axamine.onrender.com");
+      const rawBase =  import.meta.env.MODE === 'development' 
+      ? 'http://localhost:3001'
+      : import.meta.env.BACKEND_URL;
+      
       const base = rawBase.replace(/\/$/, "");
-      const hasApi = base.endsWith("/api");
-      const endpoint = hasApi ? `${base}/doctor` : `${base}/api/doctor`;
+      const hasApi = base.endsWith("api");
+      const endpoint = hasApi ? `${base}doctor` : `${base}api/doctor`;
 
       const response = await axios.post(endpoint, submitData, { headers });
 

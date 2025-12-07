@@ -105,7 +105,7 @@ export default function SignIn() {
       const token =  await getAccessToken(firebaseToken);
       console.log("i got token",token)
       localStorage.setItem("token", token);
-      const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || (import.meta.env.MODE === "development" ? "http://localhost:3001" : "https://testing-axamine.onrender.com");
+      const API_BASE_URL = import.meta.env.MODE === "development" ? "http://localhost:3001" : import.meta.env.BACKEND_URL;
       const { data } = await axios.get(`${API_BASE_URL}/api/get-user?email=${result.user.email}`);
       if (data.exists) {
         // setError("This account already exists. Redirecting to sign in...");

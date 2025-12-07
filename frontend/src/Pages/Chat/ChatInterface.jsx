@@ -8,7 +8,6 @@ import PatientForm from "../../Components/Patient Form/PatientForm.jsx";
 import axios from "axios";
 const AxamineChatInterface = () => {
   const [message, setMessage] = useState("");
-  
   const [messages, setMessages] = useState([]);
   const [isTyping, setIsTyping] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth >= 1024);
@@ -101,120 +100,52 @@ const AxamineChatInterface = () => {
 
   const handleSendMessage = async (filesParam = null) => {
     const filesToUse = filesParam ?? attachedFiles;
-  
+
     if ((!message.trim() && (!filesToUse || filesToUse.length === 0)) || isTyping) return;
-  
+
     const newMessage = {
       text: message,
       sender: "user",
       timestamp: new Date(),
       files: filesToUse && filesToUse.length > 0 ? filesToUse : undefined,
     };
-    console.log("newMessage", newMessage);
-  
+    console.log("newMessage",newMessage)
+
     setMessages((prev) => [...prev, newMessage]);
     setMessage("");
-    setAttachedFiles([]);
-  
+    setAttachedFiles([]); // Clear parent file tracking if used
+
     setIsTyping(true);
     try {
-      const authToken = localStorage.getItem("token");
-      const messageToSend = message?.trim() || `[Sent ${filesToUse?.length ?? 0} file(s)]`;
-      
-      // Encode the message properly for URL
-      const encodedMessage = encodeURIComponent(messageToSend);
-      
-      console.log("messageToSend", messageToSend);
-  
-      let response;
-      
-      // Handle image analysis with files
+      const authToken = localStorage.getItem("access_token");
+      const messageToSend =
+        message.trim() || `[Sent ${filesToUse?.length ?? 0} file(s)]`;
+      console.log("message", newMessage.text);
       if (filesToUse && filesToUse.length > 0) {
-        // Create FormData and append files
-        const formData = new FormData();
-        
-        filesToUse.forEach((file) => {
-          formData.append('images', file); // Append each file with 'images' key
-        });
-        
-        // Optionally append text query in FormData too
-        formData.append('text_query', messageToSend);
-        
-        console.log("FormData prepared with", filesToUse.length, "files");
-  
-        const imageURL = `https://gate-server-new.salmonsmoke-2ff84997.centralindia.azurecontainerapps.io/chat/image-analysis?text_query=${encodedMessage}`;
-        
-        response = await fetch(imageURL, {
-          method: "POST",
-          headers: {
-            // DON'T include Content-Type for FormData - browser sets it automatically
-            Authorization: `Bearer ${authToken}`,
-          },
-          body: formData, // Send FormData directly
-        });
-      } else {
-        // Handle text-only chat
-        const chatURL = `https://gate-server-new.salmonsmoke-2ff84997.centralindia.azurecontainerapps.io/chat/?message=${encodedMessage}`;
-        
-        response = await fetch(chatURL, {
+        console.log("filesToUse", filesToUse[0].name);
+      }
+      // 
+      const response = await fetch(
+        `https://gate-server-new.salmonsmoke-2ff84997.centralindia.azurecontainerapps.io/chat?message=${encodeURIComponent(
+          messageToSend
+        )}`,
+        {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${authToken}`,
+            Authorization: `Bearer ${authToken}`, // Include Bearer token
           },
-          body: JSON.stringify({ message: messageToSend }),
-        });
-      }
-  
-      console.log("Response status:", response.status);
-  
-      // Check if response is ok
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error("Error response:", errorText);
-        throw new Error(`Server error: ${response.status} - ${errorText}`);
-      }
-  
-      // Get the response text first
-      const responseText = await response.text();
-      console.log("Raw response:", responseText);
-  
-      // Check if response is empty
-      if (!responseText) {
-        throw new Error("Empty response from server");
-      }
-  
-      // Try to parse JSON
-      let data;
-      try {
-        data = JSON.parse(responseText);
-      } catch (parseError) {
-        console.error("JSON parse error:", parseError);
-        console.error("Response text:", responseText);
-        throw new Error("Invalid JSON response from server");
-      }
-  
-      console.log("Parsed data:", data);
-  
-      // Add AI response to messages
-      if (data.response) {
-        setMessages((prev) => [
-          ...prev,
-          {
-            text: data.response,
-            sender: "ai",
-            timestamp: new Date(),
-            files: [],
-          },
-        ]);
-      }
-  
+          body: JSON.stringify({ message: messageToSend }), // Send user message to Flask
+        }
+      );
+      // const data = await response.json();
+      console.log("data",response)
     } catch (error) {
       console.error("Error getting AI response:", error);
       setMessages((prev) => [
         ...prev,
         {
-          text: `Sorry, I encountered an error: ${error.message}. Please try again.`,
+          text: "Sorry, I encountered an error. Please try again.",
           sender: "ai",
           timestamp: new Date(),
           files: [],
