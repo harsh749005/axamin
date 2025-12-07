@@ -13,6 +13,7 @@ import {
 } from "../constants/signup-constants";
 import { validateStep, hasErrors } from "../utils/validation";
 import { authenticateWithGoogle, signup } from "../../utils/authHelpers";
+import { getAccessToken } from "../../utils/getAccessToken";
 
 const useSignupForm = () => {
   const navigate = useNavigate();
@@ -188,13 +189,20 @@ const useSignupForm = () => {
 
     try {
       const result = await authenticateWithGoogle();
-      const isNewUser = await axios.post("http://localhost:3001/api/create-user", {
-      password:result.user.password,
-      email: result.user.email,
-      name: result.user.displayName,
-      firebase_uid: result.user.uid,
-    });
+      const firebaseToken = await result.user.getIdToken();
+      const token =  getAccessToken(firebaseToken);
+      console.log("i got token",token)
+      setIdToken(token);
 
+      const createUserPayload = {
+        email: result.user.email,
+        name: result.user.displayName,
+        firebase_uid: result.user.uid,
+        phone: result.user.phoneNumber || null,
+        // don't send password; firebase user doesn't expose a password
+      };
+        const isNewUser = await axios.post("http://localhost:3001/api/create-user", createUserPayload);
+        console.log("i got isNewUser",isNewUser)
       // Use Firebase additionalUserInfo to detect new users
       // const isNewUser = !!result?.additionalUserInfo?.isNewUser;
       if (isNewUser.data.exists) {
@@ -203,37 +211,19 @@ const useSignupForm = () => {
           navigate("/signin");
         }, 2000);
         return;
+      }else{
+        setFormData((prev) => ({
+          ...prev,
+          firebase_uid: result.user.uid,
+          email: result.user.email,
+          fullName: result.user.displayName || "",
+          phone: result.user.phoneNumber || "",
+        }));
+        setSuccess(
+          `Welcome, ${result.user.displayName}! Let's complete your profile.`
+        );
+        setCurrentStep(2); // Skip to organization details
       }
-
-      // Get ID token for secure backend calls
-      const firebaseToken = await result.user.getIdToken();
-      setIdToken(firebaseToken);
-      console.log("token",firebaseToken)
-      // api to exchange token from backend after exchanging firebaseToken we'll get token that will be used to access model
-      const response = await axios.post(
-        "https://gate-server-new.salmonsmoke-2ff84997.centralindia.azurecontainerapps.io/user/exchange-token",
-        { firebase_token: firebaseToken },    // <-- put token inside the body
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-      const { access_token } = response.data;
-      console.log("i got access_token",access_token)
-      // Pre-fill form with Google data
-      setFormData((prev) => ({
-        ...prev,
-        firebase_uid: result.user.uid,
-        email: result.user.email,
-        fullName: result.user.displayName || "",
-        phone: result.user.phoneNumber || "",
-      }));
-
-      setSuccess(
-        `Welcome, ${result.user.displayName}! Let's complete your profile.`
-      );
-      setCurrentStep(2); // Skip to organization details
     } catch (error) {
       // Handle specific Firebase errors
       if (error?.code === "auth/account-exists-with-different-credential") {

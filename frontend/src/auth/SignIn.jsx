@@ -8,6 +8,7 @@ import { auth } from "../utils/firebase";
 import { useNavigate } from "react-router-dom";
 import { gsap } from "gsap"; // Import GSAP
 import axios from "axios";
+import { getAccessToken } from "../utils/getAccessToken";
 
 const GoogleIcon = () => (
   <svg
@@ -99,6 +100,11 @@ export default function SignIn() {
     try {
       setError("");
       const result = await authenticateWithGoogle();
+      const firebaseToken = await result.user.getIdToken();
+      console.log("i got firebaseToken",firebaseToken)
+      const token =  await getAccessToken(firebaseToken);
+      console.log("i got token",token)
+      localStorage.setItem("token", token);
       const { data } = await axios.get("http://localhost:3001/api/get-user", {
         params: { email: result.user.email },
       });
