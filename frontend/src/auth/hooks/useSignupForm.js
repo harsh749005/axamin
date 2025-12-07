@@ -195,7 +195,7 @@ const useSignupForm = () => {
       const result = await authenticateWithGoogle();
       const firebaseToken = await result.user.getIdToken();
       const token =  getAccessToken(firebaseToken);
-      console.log("i got token",token)
+      // console.log("i got token",token)
       setIdToken(token);
 
       const createUserPayload = {
@@ -205,8 +205,12 @@ const useSignupForm = () => {
         phone: result.user.phoneNumber || null,
         // don't send password; firebase user doesn't expose a password
       };
-        const isNewUser = await axios.post(`${import.meta.env.BACKEND_URL}/api/create-user`, createUserPayload);
-        console.log("i got isNewUser",isNewUser)
+      const rawBase =  import.meta.env.MODE === 'development' 
+      ? 'http://localhost:3001'
+      : import.meta.env.BACKEND_URL;
+
+      const isNewUser = await axios.post(`${rawBase}/api/create-user`, createUserPayload);
+        // console.log("i got isNewUser",isNewUser)
       // Use Firebase additionalUserInfo to detect new users
       // const isNewUser = !!result?.additionalUserInfo?.isNewUser;
       if (isNewUser.data.exists) {

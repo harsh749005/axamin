@@ -13,24 +13,25 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setCurrentUser(user);
-      
+
       // If user is logged in, try to fetch their profile data from backend
       if (user) {
         try {
           // Fetch user's doctor profile data from backend
-          const baseUrl = import.meta.env.MODE === 'development' 
-          ? 'http://localhost:3001' 
-          : import.meta.env.BACKEND_URL;
-        
-        const endpoint = baseUrl.endsWith("api") 
-          ? `${baseUrl}/doctor/${user.uid}` 
-          : `${baseUrl}/api/doctor/${user.uid}`;
-          
+          const baseUrl =
+            import.meta.env.MODE === "development"
+              ? "http://localhost:3001"
+              : import.meta.env.BACKEND_URL;
+
+          const endpoint = baseUrl.endsWith("/api")
+            ? `${baseUrl}/doctor/${user.uid}`
+            : `${baseUrl}/api/doctor/${user.uid}`;
+
           const token = await user.getIdToken();
           const response = await fetch(endpoint, {
             headers: { Authorization: `Bearer ${token}` },
           });
-          
+
           if (response.ok) {
             const data = await response.json();
             setUserProfile(data);
@@ -42,7 +43,10 @@ export const AuthProvider = ({ children }) => {
           }
         } catch (error) {
           if (import.meta.env.MODE !== "production") {
-            console.log("Could not fetch user profile (may not exist yet):", error);
+            console.log(
+              "Could not fetch user profile (may not exist yet):",
+              error
+            );
           }
           // Profile might not exist yet; use localStorage if available
           const cached = localStorage.getItem(`user_profile_${user.uid}`);
@@ -53,7 +57,7 @@ export const AuthProvider = ({ children }) => {
       } else {
         setUserProfile(null);
       }
-      
+
       setLoading(false);
     });
     return unsubscribe;
