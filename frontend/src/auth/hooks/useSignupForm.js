@@ -156,10 +156,10 @@ const useSignupForm = () => {
       const rawBase =  import.meta.env.MODE === 'development' 
       ? 'http://localhost:3001'
       : import.meta.env.BACKEND_URL;
-      
+
       const base = rawBase.replace(/\/$/, "");
-      const hasApi = base.endsWith("api");
-      const endpoint = hasApi ? `${base}doctor` : `${base}api/doctor`;
+      const hasApi = base.endsWith("/api");
+      const endpoint = hasApi ? `${base}/doctor` : `${base}/api/doctor`;
 
       const response = await axios.post(endpoint, submitData, { headers });
 
@@ -205,7 +205,7 @@ const useSignupForm = () => {
         phone: result.user.phoneNumber || null,
         // don't send password; firebase user doesn't expose a password
       };
-        const isNewUser = await axios.post("http://localhost:3001/api/create-user", createUserPayload);
+        const isNewUser = await axios.post(`${import.meta.env.BACKEND_URL}/api/create-user`, createUserPayload);
         console.log("i got isNewUser",isNewUser)
       // Use Firebase additionalUserInfo to detect new users
       // const isNewUser = !!result?.additionalUserInfo?.isNewUser;
