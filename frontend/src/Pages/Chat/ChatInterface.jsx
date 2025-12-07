@@ -8,6 +8,7 @@ import PatientForm from "../../Components/Patient Form/PatientForm.jsx";
 import axios from "axios";
 const AxamineChatInterface = () => {
   const [message, setMessage] = useState("");
+  
   const [messages, setMessages] = useState([]);
   const [isTyping, setIsTyping] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(window.innerWidth >= 1024);
